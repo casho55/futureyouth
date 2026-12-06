@@ -70,7 +70,7 @@
         <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20 sm:h-24 gap-2">
                 <!-- الشعارين الرسميين المدمجين (Inline SVG) والعنوان -->
-                <a href="#home" class="flex items-center gap-2 sm:gap-3 group min-w-0">
+                <a href="#home" data-view-target="main" class="view-switch-home flex items-center gap-2 sm:gap-3 group min-w-0">
                     <!-- الشعار الأول: تيار المستقبل - قطاع الشباب -->
                     <div class="h-11 w-12 sm:h-14 sm:w-16 rounded-xl sm:rounded-2xl bg-white border border-slate-200/90 shadow-sm p-1 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-future-blue/50 transition-all">
                         <svg viewBox="0 0 240 165" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تيار المستقبل - قطاع الشباب">
@@ -128,20 +128,25 @@
 
                 <!-- روابط سطح المكتب -->
                 <nav class="hidden xl:flex items-center gap-5 font-bold text-sm text-slate-700">
-                    <a href="#home" data-i18n="navHome" class="hover:text-future-blue transition-colors">الرئيسية</a>
-                    <a href="#pillars" data-i18n="navPillars" class="hover:text-future-blue transition-colors">ركائزنا</a>
-                    <a href="#history" data-i18n="navHistory" class="hover:text-future-blue transition-colors">تاريخنا وإنجازاتنا</a>
-                    <a href="#campuses" data-i18n="navCampuses" class="hover:text-future-blue transition-colors">الانتشار الجامعي</a>
-                    <a href="#voter-guide" data-i18n="navVoterGuide" class="hover:text-future-blue transition-colors">دليل الناخب</a>
-                    <a href="#elections" data-i18n="navElections" class="hover:text-future-blue transition-colors">الانتخابات</a>
-                    <a href="#participate" data-i18n="navParticipate" class="px-4 py-2 rounded-xl bg-future-blue text-white hover:bg-future-royal transition-all shadow-sm flex items-center gap-1.5">
+                    <a href="#home" data-view-target="main" data-i18n="navHome" class="view-switch-home hover:text-future-blue transition-colors">الرئيسية</a>
+                    <a href="#pillars" data-view-target="main" data-i18n="navPillars" class="view-switch-home hover:text-future-blue transition-colors">ركائزنا</a>
+                    <a href="#campuses" data-view-target="main" data-i18n="navCampuses" class="view-switch-home hover:text-future-blue transition-colors">الانتشار الجامعي</a>
+                    <a href="#voter-guide" data-view-target="main" data-i18n="navVoterGuide" class="view-switch-home hover:text-future-blue transition-colors">دليل الناخب</a>
+                    <a href="#elections" data-view-target="main" data-i18n="navElections" class="view-switch-home hover:text-future-blue transition-colors">الانتخابات</a>
+                    <a href="#participate" data-view-target="main" data-i18n="navParticipate" class="view-switch-home px-4 py-2 rounded-xl bg-future-blue text-white hover:bg-future-royal transition-all shadow-sm flex items-center gap-1.5">
                         <i class="fa-solid fa-bullhorn text-amber-300 text-xs"></i>
                         <span>صوتك بيفرق</span>
                     </a>
                 </nav>
 
-                <!-- أزرار الترجمة والقائمة للموبايل -->
+                <!-- أزرار التاريخ البارز والترجمة والقائمة للموبايل -->
                 <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+                    <!-- زر صفحة تاريخنا وإنجازاتنا في أعلى الصفحة -->
+                    <button id="open-history-nav-btn" type="button" class="px-3 py-2 sm:px-4 sm:py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300/80 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer shadow-xs">
+                        <i class="fa-solid fa-landmark text-future-gold"></i>
+                        <span data-i18n="navHistoryBtn">تاريخنا وإنجازاتنا</span>
+                    </button>
+
                     <!-- زر الترجمة الفورية EN / عربي -->
                     <button id="lang-toggle-btn" type="button" aria-label="Translate Website" class="px-3 py-2 sm:px-3.5 sm:py-2.5 rounded-xl bg-future-light hover:bg-blue-100 text-future-navy border border-blue-200 font-extrabold text-xs sm:text-sm transition-all flex items-center gap-1.5 cursor-pointer shadow-xs">
                         <i class="fa-solid fa-globe text-future-blue"></i>
@@ -158,15 +163,21 @@
 
         <!-- قائمة الموبايل المنسدلة (Drawer) -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-xl max-h-[82vh] overflow-y-auto">
-            <a href="#home" data-i18n="navHome" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الرئيسية</a>
-            <a href="#pillars" data-i18n="navPillars" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">ركائزنا الأساسية</a>
-            <a href="#history" data-i18n="navHistory" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">تاريخنا وإنجازاتنا في الجامعة</a>
-            <a href="#campuses" data-i18n="navCampuses" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الانتشار الجامعي والفروع</a>
-            <a href="#voter-guide" data-i18n="navVoterGuide" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">دليل الناخب والمستندات</a>
-            <a href="#elections" data-i18n="navElections" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">لماذا تنتخبنا؟</a>
-            <a href="#participate" data-i18n="navParticipate" class="mobile-link block px-4 py-3.5 rounded-xl font-extrabold bg-future-blue text-white text-center mt-2 shadow-sm">صوتك بيفرق – شارك معنا</a>
+            <a href="#home" data-view-target="main" data-i18n="navHome" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الرئيسية</a>
+            <button type="button" id="mobile-open-history-btn" class="mobile-link w-full text-start px-4 py-3 rounded-xl font-extrabold bg-amber-50 text-amber-900 border border-amber-200 flex items-center justify-between">
+                <span data-i18n="navHistory">تاريخنا وإنجازاتنا في الجامعة</span>
+                <i class="fa-solid fa-landmark text-future-gold"></i>
+            </button>
+            <a href="#pillars" data-view-target="main" data-i18n="navPillars" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">ركائزنا الأساسية</a>
+            <a href="#campuses" data-view-target="main" data-i18n="navCampuses" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الانتشار الجامعي والفروع</a>
+            <a href="#voter-guide" data-view-target="main" data-i18n="navVoterGuide" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">دليل الناخب والمستندات</a>
+            <a href="#elections" data-view-target="main" data-i18n="navElections" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">لماذا تنتخبنا؟</a>
+            <a href="#participate" data-view-target="main" data-i18n="navParticipate" class="mobile-link view-switch-home block px-4 py-3.5 rounded-xl font-extrabold bg-future-blue text-white text-center mt-2 shadow-sm">صوتك بيفرق – شارك معنا</a>
         </div>
     </header>
+
+    <!-- حاوية الصفحة الرئيسية (Main Landing View) -->
+    <main id="main-landing-view">
 
     <!-- 2. القسم الترحيبي (Hero Section) -->
     <section id="home" class="relative overflow-hidden bg-gradient-to-bl from-future-navy via-future-royal to-future-deep text-white pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
@@ -180,11 +191,20 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
                 <!-- النص الترحيبي -->
                 <div class="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-start">
-                    <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-md">
-                        <span class="w-2.5 h-2.5 rounded-full bg-future-gold animate-pulse shrink-0"></span>
-                        <span data-i18n="heroBadge" class="text-future-sky text-xs sm:text-sm font-extrabold">
-                            نادي شباب المستقبل – دائرة الجامعة اللبنانية
-                        </span>
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                        <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full shadow-md">
+                            <span class="w-2.5 h-2.5 rounded-full bg-future-gold animate-pulse shrink-0"></span>
+                            <span data-i18n="heroBadge" class="text-future-sky text-xs sm:text-sm font-extrabold">
+                                نادي شباب المستقبل – دائرة الجامعة اللبنانية
+                            </span>
+                        </div>
+
+                        <!-- كبسة بارزة في أول الصفحة لفتح صفحة التاريخ والإنجازات -->
+                        <button id="hero-open-history-btn" type="button" class="inline-flex items-center gap-2 bg-future-gold hover:bg-amber-400 text-future-deep px-4 py-1.5 sm:py-2 rounded-full text-xs sm:text-sm font-black shadow-lg transition-all cursor-pointer">
+                            <i class="fa-solid fa-landmark"></i>
+                            <span data-i18n="heroHistoryPill">تاريخ تيار المستقبل وإنجازاته في الجامعة</span>
+                            <i class="fa-solid fa-arrow-left text-xs rtl:rotate-0 ltr:rotate-180"></i>
+                        </button>
                     </div>
 
                     <h1 data-i18n="heroTitle" class="text-2xl sm:text-4xl lg:text-5xl font-black leading-snug sm:leading-tight tracking-tight">
@@ -402,155 +422,6 @@
                         <span data-i18n="p5Link">لماذا تنتخبنا؟</span>
                         <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
                     </a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 4. قسم تاريخ تيار المستقبل في الجامعة اللبنانية وإنجازاته (History & Achievements) -->
-    <section id="history" class="py-16 sm:py-24 bg-white border-y border-slate-200/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
-                <span data-i18n="histBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs sm:text-sm">
-                    <i class="fa-solid fa-landmark"></i>
-                    <span>مسيرة بناء ونهوض بالجامعة الوطنية</span>
-                </span>
-                <h2 data-i18n="histTitle" class="text-2xl sm:text-4xl font-black text-future-navy leading-snug">
-                    تاريخ تيار المستقبل في الجامعة اللبنانية وإنجازاته
-                </h2>
-                <p data-i18n="histSubtitle" class="text-slate-600 text-sm sm:text-lg leading-relaxed">
-                    من رؤية الرئيس الشهيد رفيق الحريري في تأسيس وتوحيد المجمعات الجامعية الحديثة، إلى نضال قطاع الشباب المستمر لخدمة طلاب لبنان في كافة الفروع والكليات.
-                </p>
-            </div>
-
-            <!-- بطاقة التأسيس والرؤية التاريخية (الرئيس الشهيد رفيق الحريري) -->
-            <div class="bg-gradient-to-l from-future-navy via-future-royal to-future-blue text-white rounded-3xl p-6 sm:p-10 mb-12 shadow-xl relative overflow-hidden">
-                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
-                    <div class="lg:col-span-8 space-y-4">
-                        <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1 rounded-full text-xs font-extrabold text-future-gold">
-                            <i class="fa-solid fa-award"></i>
-                            <span data-i18n="histFounderTag">الرؤية التأسيسية للجامعة اللبنانية الحديثة</span>
-                        </div>
-                        <h3 data-i18n="histFounderTitle" class="text-xl sm:text-3xl font-black leading-snug">
-                            تأسيس المجمعات الجامعية الموحدة وإعادة إعمار الجامعة اللبنانية
-                        </h3>
-                        <p data-i18n="histFounderDesc" class="text-blue-100 text-sm sm:text-base leading-relaxed">
-                            شكّلت مسيرة الرئيس الشهيد رفيق الحريري وتيار المستقبل نقطة تحوّل تاريخية في مسار الجامعة اللبنانية؛ فبعد سنوات الحرب والانقسام، أطلق مشروع توحيد وتحديث الجامعة اللبنانية عبر تشييد الصروح والمجمعات الجامعية الكبرى، وفي طليعتها «مدينة رفيق الحريري الجامعية في الحدث» ومجمعات الفنار وطرابلس وصيدا وزحلة، ليجعل من الجامعة الوطنية صرحاً يجمع كل شباب لبنان تحت سقف العلم والوحدة الوطنية.
-                        </p>
-                    </div>
-                    <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
-                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-                            <div class="text-2xl sm:text-3xl font-black text-future-gold">1995</div>
-                            <div data-i18n="histStat1" class="text-xs sm:text-sm text-blue-100 font-bold mt-1">انطلاق مشروع المجمعات الموحدة</div>
-                        </div>
-                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
-                            <div class="text-2xl sm:text-3xl font-black text-future-sky">30+</div>
-                            <div data-i18n="histStat2" class="text-xs sm:text-sm text-blue-100 font-bold mt-1">عاماً من الدعم والمنح والتمثيل</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- الخط الزمني للإنجازات بالتواريخ (Chronological Timeline) -->
-            <div class="space-y-6 relative before:hidden md:before:block before:content-[''] before:absolute before:top-0 before:bottom-0 before:right-1/2 before:w-0.5 before:bg-blue-200">
-                <!-- محطة 1: 1995 - 2004 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
-                    <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-xs transition-all md:text-start">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-blue text-white font-black text-xs sm:text-sm mb-3">
-                            1995 – 2004
-                        </span>
-                        <h4 data-i18n="m1Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
-                            تشييد المجمعات الجامعية الموحدة وتحديث البنية التحتية
-                        </h4>
-                        <p data-i18n="m1Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            إطلاق وتنفيذ الخطة الوطنية لتشييد مدينة رفيق الحريري الجامعية في الحدث وتجهيز المختبرات العلمية والمكتبات المركزية، وتأمين المنح الدراسية لآلاف الطلاب المتفوقين من مختلف المناطق اللبنانية.
-                        </p>
-                    </div>
-                    <div class="hidden md:flex items-center justify-start">
-                        <div class="w-10 h-10 rounded-full bg-future-blue text-white flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
-                            <i class="fa-solid fa-building"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- محطة 2: 2005 - 2008 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
-                    <div class="hidden md:flex items-center justify-end">
-                        <div class="w-10 h-10 rounded-full bg-future-royal text-white flex items-center justify-center font-bold shadow-md -ml-5 z-10 border-4 border-white">
-                            <i class="fa-solid fa-users"></i>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-xs transition-all">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-royal text-white font-black text-xs sm:text-sm mb-3">
-                            2005 – 2008
-                        </span>
-                        <h4 data-i18n="m2Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
-                            تأسيس أندية شباب المستقبل وتوسيع العمل النقابي
-                        </h4>
-                        <p data-i18n="m2Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            تأسيس «نادي شباب المستقبل» في كليات الجامعة اللبنانية في بيروت والمناطق، وتكريس ثقافة الحوار الديمقراطي، وتحقيق نتائج رائدة في انتخابات مجالس الفروع دفاعاً عن استقلالية الجامعة.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- محطة 3: 2010 - 2016 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
-                    <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-xs transition-all">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-blue text-white font-black text-xs sm:text-sm mb-3">
-                            2010 – 2016
-                        </span>
-                        <h4 data-i18n="m3Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
-                            مبادرات النقل الجامعي المجاني وبنك الملخصات الأكاديمية
-                        </h4>
-                        <p data-i18n="m3Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            تسيير خطوط نقل جامعية لتخفيف الأعباء عن الطلاب القادمين من المناطق البعيدة، وإطلاق أول مكتبة ملخصات ونماذج امتحانات مجانية تغطي كليات العلوم، الحقوق، الهندسة، وإدارة الأعمال.
-                        </p>
-                    </div>
-                    <div class="hidden md:flex items-center justify-start">
-                        <div class="w-10 h-10 rounded-full bg-future-blue text-white flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
-                            <i class="fa-solid fa-bus"></i>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- محطة 4: 2018 - 2023 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
-                    <div class="hidden md:flex items-center justify-end">
-                        <div class="w-10 h-10 rounded-full bg-future-gold text-future-navy flex items-center justify-center font-bold shadow-md -ml-5 z-10 border-4 border-white">
-                            <i class="fa-solid fa-hand-holding-heart"></i>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-xs transition-all">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-gold text-future-navy font-black text-xs sm:text-sm mb-3">
-                            2018 – 2023
-                        </span>
-                        <h4 data-i18n="m4Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
-                            التضامن الطلابي خلال الأزمات ودعم التعليم عن بُعد
-                        </h4>
-                        <p data-i18n="m4Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
-                            الوقوف إلى جانب الطلاب خلال الأزمة الاقتصادية وجائحة كورونا عبر حملات تأمين القرطاسية، دعم رسوم التسجيل، تنظيم دورات تقوية مجانية أونلاين، ومتابعة ملفات المعادلات والمنح.
-                        </p>
-                    </div>
-                </div>
-
-                <!-- محطة 5: 2024 - 2026 -->
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
-                    <div class="bg-gradient-to-br from-future-light to-white p-6 rounded-3xl border-2 border-future-blue/40 shadow-soft transition-all">
-                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-navy text-white font-black text-xs sm:text-sm mb-3">
-                            2024 – 2026
-                        </span>
-                        <h4 data-i18n="m5Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
-                            التحول الرقمي الشامل والمنصة الطلابية الآمنة
-                        </h4>
-                        <p data-i18n="m5Desc" class="text-slate-700 text-sm sm:text-base leading-relaxed">
-                            إطلاق المنصة الرقمية المتكاملة لقطاع الشباب في الجامعة اللبنانية لمعالجة قضايا الطلاب بسرية وخصوصية تامة، وتحديث الماكينة الانتخابية والخدماتية لمواكبة الطلاب في كافة المجمعات والفروع.
-                        </p>
-                    </div>
-                    <div class="hidden md:flex items-center justify-start">
-                        <div class="w-10 h-10 rounded-full bg-future-navy text-future-sky flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
-                            <i class="fa-solid fa-microchip"></i>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -1160,6 +1031,196 @@
         </div>
     </section>
 
+    </main>
+
+    <!-- صفحة تاريخ تيار المستقبل في الجامعة اللبنانية وإنجازاته (Dedicated History & Achievements Page View) -->
+    <section id="history-page-view" class="hidden py-10 sm:py-16 bg-slate-50 min-h-screen animate-fade-in">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- شريط علوي للعودة إلى الصفحة الرئيسية -->
+            <div class="mb-8 flex flex-wrap items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+                <button id="back-to-home-top-btn" type="button" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-future-navy hover:bg-future-blue text-white font-extrabold text-xs sm:text-sm transition-all cursor-pointer shadow-sm">
+                    <i class="fa-solid fa-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
+                    <span data-i18n="backToHomeBtn">العودة إلى الصفحة الرئيسية</span>
+                </button>
+                <span data-i18n="histPageCrumb" class="text-xs sm:text-sm font-bold text-future-blue">
+                    قطاع الشباب في تيار المستقبل • الأرشيف التاريخي والإنجازات
+                </span>
+            </div>
+
+            <div class="text-center max-w-3xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span data-i18n="histBadge" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 font-bold text-xs sm:text-sm">
+                    <i class="fa-solid fa-landmark"></i>
+                    <span>مسيرة بناء ونهوض بالجامعة الوطنية</span>
+                </span>
+                <h2 data-i18n="histTitle" class="text-2xl sm:text-4xl font-black text-future-navy leading-snug">
+                    تاريخ تيار المستقبل في الجامعة اللبنانية وإنجازاته
+                </h2>
+                <p data-i18n="histSubtitle" class="text-slate-600 text-sm sm:text-lg leading-relaxed">
+                    من رؤية الرئيس الشهيد رفيق الحريري في تأسيس وتوحيد المجمعات الجامعية الحديثة، إلى نضال قطاع الشباب المستمر لخدمة طلاب لبنان في كافة الفروع والكليات.
+                </p>
+            </div>
+
+            <!-- بطاقة التأسيس والرؤية التاريخية (الرئيس الشهيد رفيق الحريري) -->
+            <div class="bg-gradient-to-l from-future-navy via-future-royal to-future-blue text-white rounded-3xl p-6 sm:p-10 mb-12 shadow-xl relative overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 items-center relative z-10">
+                    <div class="lg:col-span-8 space-y-4">
+                        <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1 rounded-full text-xs font-extrabold text-future-gold">
+                            <i class="fa-solid fa-award"></i>
+                            <span data-i18n="histFounderTag">الرؤية التأسيسية للجامعة اللبنانية الحديثة</span>
+                        </div>
+                        <h3 data-i18n="histFounderTitle" class="text-xl sm:text-3xl font-black leading-snug">
+                            تأسيس المجمعات الجامعية الموحدة وإعادة إعمار الجامعة اللبنانية
+                        </h3>
+                        <p data-i18n="histFounderDesc" class="text-blue-100 text-sm sm:text-base leading-relaxed">
+                            شكّلت مسيرة الرئيس الشهيد رفيق الحريري وتيار المستقبل نقطة تحوّل تاريخية في مسار الجامعة اللبنانية؛ فبعد سنوات الحرب والانقسام، أطلق مشروع توحيد وتحديث الجامعة اللبنانية عبر تشييد الصروح والمجمعات الجامعية الكبرى، وفي طليعتها «مدينة رفيق الحريري الجامعية في الحدث» ومجمعات الفنار وطرابلس وصيدا وزحلة، ليجعل من الجامعة الوطنية صرحاً يجمع كل شباب لبنان تحت سقف العلم والوحدة الوطنية.
+                        </p>
+                    </div>
+                    <div class="lg:col-span-4 grid grid-cols-2 gap-3 sm:gap-4">
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-future-gold">1995</div>
+                            <div data-i18n="histStat1" class="text-xs sm:text-sm text-blue-100 font-bold mt-1">انطلاق مشروع المجمعات الموحدة</div>
+                        </div>
+                        <div class="bg-white/10 backdrop-blur-sm border border-white/15 rounded-2xl p-4 text-center">
+                            <div class="text-2xl sm:text-3xl font-black text-future-sky">36,000+</div>
+                            <div data-i18n="histStat2" class="text-xs sm:text-sm text-blue-100 font-bold mt-1">طالب وطالبة استفادوا من المنح</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- الخط الزمني للإنجازات بالتواريخ (Chronological Timeline) -->
+            <div class="space-y-6 relative before:hidden md:before:block before:content-[''] before:absolute before:top-0 before:bottom-0 before:right-1/2 before:w-0.5 before:bg-blue-200">
+                <!-- محطة 1: 1995 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="bg-white hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-soft transition-all md:text-start">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-blue text-white font-black text-xs sm:text-sm mb-3">
+                            1995
+                        </span>
+                        <h4 data-i18n="m1Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            تشييد المجمعات الجامعية الموحدة وتحديث البنية التحتية
+                        </h4>
+                        <p data-i18n="m1Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            إطلاق وتنفيذ الخطة الوطنية لتشييد مدينة رفيق الحريري الجامعية في الحدث وتجهيز المختبرات العلمية والمكتبات المركزية، وتأمين المنح الدراسية عبر مؤسسة الحريري لآلاف الطلاب المتفوقين من مختلف المناطق اللبنانية.
+                        </p>
+                    </div>
+                    <div class="hidden md:flex items-center justify-start">
+                        <div class="w-10 h-10 rounded-full bg-future-blue text-white flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-building"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محطة 2: 2005 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="hidden md:flex items-center justify-end">
+                        <div class="w-10 h-10 rounded-full bg-future-royal text-white flex items-center justify-center font-bold shadow-md -ml-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-soft transition-all">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-royal text-white font-black text-xs sm:text-sm mb-3">
+                            2005
+                        </span>
+                        <h4 data-i18n="m2Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            تأسيس أندية شباب المستقبل وتوسيع العمل النقابي
+                        </h4>
+                        <p data-i18n="m2Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            تأسيس «نادي شباب المستقبل» في كليات الجامعة اللبنانية في بيروت والمناطق، وتكريس ثقافة الحوار الديمقراطي، وتحقيق نتائج رائدة في انتخابات مجالس الفروع دفاعاً عن استقلالية الجامعة.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- محطة 3: 2010 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="bg-white hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-soft transition-all">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-blue text-white font-black text-xs sm:text-sm mb-3">
+                            2010
+                        </span>
+                        <h4 data-i18n="m3Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            مبادرات النقل الجامعي المجاني وبنك الملخصات الأكاديمية
+                        </h4>
+                        <p data-i18n="m3Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            تسيير خطوط نقل جامعية لتخفيف الأعباء عن الطلاب القادمين من المناطق البعيدة، وإطلاق أول مكتبة ملخصات ونماذج امتحانات مجانية تغطي كليات العلوم، الحقوق، الهندسة، وإدارة الأعمال.
+                        </p>
+                    </div>
+                    <div class="hidden md:flex items-center justify-start">
+                        <div class="w-10 h-10 rounded-full bg-future-blue text-white flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-bus"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محطة 4: 2018 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="hidden md:flex items-center justify-end">
+                        <div class="w-10 h-10 rounded-full bg-future-gold text-future-navy flex items-center justify-center font-bold shadow-md -ml-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-hand-holding-heart"></i>
+                        </div>
+                    </div>
+                    <div class="bg-white hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-soft transition-all">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-gold text-future-navy font-black text-xs sm:text-sm mb-3">
+                            2018
+                        </span>
+                        <h4 data-i18n="m4Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            دعم المختبرات الجامعية وبرامج التوجيه المهني
+                        </h4>
+                        <p data-i18n="m4Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            إطلاق معارض التوظيف السنوية والتشبيك بين خريجي الجامعة اللبنانية والمؤسسات الخاصة، وتحديث التجهيزات التقنية في عدد من الفروع الجامعية.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- محطة 5: 2023 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="bg-white hover:bg-future-light/60 p-6 rounded-3xl border border-slate-200/90 shadow-soft transition-all">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-royal text-white font-black text-xs sm:text-sm mb-3">
+                            2023
+                        </span>
+                        <h4 data-i18n="m5Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            التضامن الطلابي خلال الأزمات ودعم التعليم عن بُعد
+                        </h4>
+                        <p data-i18n="m5Desc" class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                            الوقوف إلى جانب الطلاب خلال الأزمة الاقتصادية وجائحة كورونا عبر حملات تأمين القرطاسية، دعم رسوم التسجيل، تنظيم دورات تقوية مجانية أونلاين، ومتابعة ملفات المعادلات والمنح.
+                        </p>
+                    </div>
+                    <div class="hidden md:flex items-center justify-start">
+                        <div class="w-10 h-10 rounded-full bg-future-royal text-white flex items-center justify-center font-bold shadow-md -mr-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- محطة 6: 2026 -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-10 items-center relative">
+                    <div class="hidden md:flex items-center justify-end">
+                        <div class="w-10 h-10 rounded-full bg-future-navy text-future-sky flex items-center justify-center font-bold shadow-md -ml-5 z-10 border-4 border-white">
+                            <i class="fa-solid fa-microchip"></i>
+                        </div>
+                    </div>
+                    <div class="bg-gradient-to-br from-future-light to-white p-6 rounded-3xl border-2 border-future-blue/40 shadow-soft transition-all">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-future-navy text-white font-black text-xs sm:text-sm mb-3">
+                            2026
+                        </span>
+                        <h4 data-i18n="m6Title" class="text-lg sm:text-xl font-extrabold text-future-navy mb-2">
+                            التحول الرقمي الشامل والمنصة الطلابية الآمنة
+                        </h4>
+                        <p data-i18n="m6Desc" class="text-slate-700 text-sm sm:text-base leading-relaxed">
+                            إطلاق المنصة الرقمية المتكاملة لقطاع الشباب في الجامعة اللبنانية لمعالجة قضايا الطلاب بسرية وخصوصية تامة، وتحديث الماكينة الانتخابية والخدماتية لمواكبة الطلاب في كافة المجمعات والفروع.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- زر سفلي للعودة إلى الصفحة الرئيسية -->
+            <div class="mt-12 text-center">
+                <button id="back-to-home-bottom-btn" type="button" class="inline-flex items-center gap-2.5 px-8 py-4 rounded-2xl bg-future-blue hover:bg-future-royal text-white font-extrabold text-sm sm:text-base transition-all cursor-pointer shadow-lg">
+                    <i class="fa-solid fa-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
+                    <span data-i18n="backToHomeBtn">العودة إلى الصفحة الرئيسية</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
     <!-- 10. التذييل (Footer) وبيانات الاستعلام الرسمية -->
     <footer class="bg-future-deep text-white pt-14 pb-10 border-t border-white/10">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1242,9 +1303,9 @@
             <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-blue-300 text-center">
                 <p data-i18n="copyright">© 2026 قطاع الشباب في تيار المستقبل – الجامعة اللبنانية. جميع الحقوق محفوظة.</p>
                 <div class="flex items-center gap-5">
-                    <a href="#history" data-i18n="navHistory" class="hover:text-white transition-colors">تاريخنا وإنجازاتنا</a>
-                    <a href="#campuses" data-i18n="navCampuses" class="hover:text-white transition-colors">الانتشار الجامعي</a>
-                    <a href="#voter-guide" data-i18n="navVoterGuide" class="hover:text-white transition-colors">دليل الناخب</a>
+                    <button type="button" id="footer-open-history-btn" data-i18n="navHistory" class="hover:text-white transition-colors cursor-pointer">تاريخنا وإنجازاتنا</button>
+                    <a href="#campuses" data-view-target="main" data-i18n="navCampuses" class="view-switch-home hover:text-white transition-colors">الانتشار الجامعي</a>
+                    <a href="#voter-guide" data-view-target="main" data-i18n="navVoterGuide" class="view-switch-home hover:text-white transition-colors">دليل الناخب</a>
                 </div>
             </div>
         </div>
@@ -1298,6 +1359,10 @@
                     navHome: "الرئيسية",
                     navPillars: "ركائزنا",
                     navHistory: "تاريخنا وإنجازاتنا",
+                    navHistoryBtn: "تاريخنا وإنجازاتنا",
+                    heroHistoryPill: "تاريخ تيار المستقبل وإنجازاته في الجامعة",
+                    backToHomeBtn: "العودة إلى الصفحة الرئيسية",
+                    histPageCrumb: "قطاع الشباب في تيار المستقبل • الأرشيف التاريخي والإنجازات",
                     navCampuses: "الانتشار الجامعي",
                     navVoterGuide: "دليل الناخب",
                     navElections: "الانتخابات",
@@ -1339,17 +1404,19 @@
                     histFounderTitle: "تأسيس المجمعات الجامعية الموحدة وإعادة إعمار الجامعة اللبنانية",
                     histFounderDesc: "شكّلت مسيرة الرئيس الشهيد رفيق الحريري وتيار المستقبل نقطة تحوّل تاريخية في مسار الجامعة اللبنانية؛ فبعد سنوات الحرب والانقسام، أطلق مشروع توحيد وتحديث الجامعة اللبنانية عبر تشييد الصروح والمجمعات الجامعية الكبرى، وفي طليعتها «مدينة رفيق الحريري الجامعية في الحدث» ومجمعات الفنار وطرابلس وصيدا وزحلة، ليجعل من الجامعة الوطنية صرحاً يجمع كل شباب لبنان تحت سقف العلم والوحدة الوطنية.",
                     histStat1: "انطلاق مشروع المجمعات الموحدة",
-                    histStat2: "عاماً من الدعم والمنح والتمثيل",
+                    histStat2: "طالب وطالبة استفادوا من المنح",
                     m1Title: "تشييد المجمعات الجامعية الموحدة وتحديث البنية التحتية",
-                    m1Desc: "إطلاق وتنفيذ الخطة الوطنية لتشييد مدينة رفيق الحريري الجامعية في الحدث وتجهيز المختبرات العلمية والمكتبات المركزية، وتأمين المنح الدراسية لآلاف الطلاب المتفوقين من مختلف المناطق اللبنانية.",
+                    m1Desc: "إطلاق وتنفيذ الخطة الوطنية لتشييد مدينة رفيق الحريري الجامعية في الحدث وتجهيز المختبرات العلمية والمكتبات المركزية، وتأمين المنح الدراسية عبر مؤسسة الحريري لآلاف الطلاب المتفوقين من مختلف المناطق اللبنانية.",
                     m2Title: "تأسيس أندية شباب المستقبل وتوسيع العمل النقابي",
                     m2Desc: "تأسيس «نادي شباب المستقبل» في كليات الجامعة اللبنانية في بيروت والمناطق، وتكريس ثقافة الحوار الديمقراطي، وتحقيق نتائج رائدة في انتخابات مجالس الفروع دفاعاً عن استقلالية الجامعة.",
                     m3Title: "مبادرات النقل الجامعي المجاني وبنك الملخصات الأكاديمية",
                     m3Desc: "تسيير خطوط نقل جامعية لتخفيف الأعباء عن الطلاب القادمين من المناطق البعيدة، وإطلاق أول مكتبة ملخصات ونماذج امتحانات مجانية تغطي كليات العلوم، الحقوق، الهندسة، وإدارة الأعمال.",
-                    m4Title: "التضامن الطلابي خلال الأزمات ودعم التعليم عن بُعد",
-                    m4Desc: "الوقوف إلى جانب الطلاب خلال الأزمة الاقتصادية وجائحة كورونا عبر حملات تأمين القرطاسية، دعم رسوم التسجيل، تنظيم دورات تقوية مجانية أونلاين، ومتابعة ملفات المعادلات والمنح.",
-                    m5Title: "التحول الرقمي الشامل والمنصة الطلابية الآمنة",
-                    m5Desc: "إطلاق المنصة الرقمية المتكاملة لقطاع الشباب في الجامعة اللبنانية لمعالجة قضايا الطلاب بسرية وخصوصية تامة، وتحديث الماكينة الانتخابية والخدماتية لمواكبة الطلاب في كافة المجمعات والفروع.",
+                    m4Title: "دعم المختبرات الجامعية وبرامج التوجيه المهني",
+                    m4Desc: "إطلاق معارض التوظيف السنوية والتشبيك بين خريجي الجامعة اللبنانية والمؤسسات الخاصة، وتحديث التجهيزات التقنية في عدد من الفروع الجامعية.",
+                    m5Title: "التضامن الطلابي خلال الأزمات ودعم التعليم عن بُعد",
+                    m5Desc: "الوقوف إلى جانب الطلاب خلال الأزمة الاقتصادية وجائحة كورونا عبر حملات تأمين القرطاسية، دعم رسوم التسجيل، تنظيم دورات تقوية مجانية أونلاين، ومتابعة ملفات المعادلات والمنح.",
+                    m6Title: "التحول الرقمي الشامل والمنصة الطلابية الآمنة",
+                    m6Desc: "إطلاق المنصة الرقمية المتكاملة لقطاع الشباب في الجامعة اللبنانية لمعالجة قضايا الطلاب بسرية وخصوصية تامة، وتحديث الماكينة الانتخابية والخدماتية لمواكبة الطلاب في كافة المجمعات والفروع.",
                     campBadge: "الانتشار الجامعي",
                     campTitle: "الفروع والكليات",
                     campSubtitle: "تعرّف على منسقي الفروع ولوائح المرشحين في مختلف مجمعات وفروع الجامعة اللبنانية.",
@@ -1458,6 +1525,10 @@
                     navHome: "Home",
                     navPillars: "Our Pillars",
                     navHistory: "History & Achievements",
+                    navHistoryBtn: "History & Achievements",
+                    heroHistoryPill: "Future Movement History & University Achievements",
+                    backToHomeBtn: "Back to Home",
+                    histPageCrumb: "Future Movement Youth Sector • Historical Archive & Achievements",
                     navCampuses: "Campuses & Lists",
                     navVoterGuide: "Voter Guide",
                     navElections: "Elections",
@@ -1499,17 +1570,19 @@
                     histFounderTitle: "Establishing Unified Campuses & Rebuilding the Lebanese University",
                     histFounderDesc: "Martyr Prime Minister Rafik Hariri and the Future Movement marked a historic turning point for the Lebanese University. Following years of division, he launched the national project to unify and modernize the university by building major campuses—foremost the Rafik Hariri University Campus in Hadath alongside Fanar, Tripoli, Saida, and Zahle—uniting Lebanese youth under science and national unity.",
                     histStat1: "Launch of Unified Campuses Project",
-                    histStat2: "Years of Support, Scholarships & Representation",
+                    histStat2: "Students Supported via Scholarships",
                     m1Title: "Building Unified Campuses & Modernizing Infrastructure",
-                    m1Desc: "Executing the national plan to build the Rafik Hariri University Campus in Hadath, equipping science labs and central libraries, and providing scholarships to thousands of students.",
+                    m1Desc: "Executing the national plan to build the Rafik Hariri University Campus in Hadath, equipping science labs and central libraries, and providing scholarships via the Hariri Foundation to thousands of students.",
                     m2Title: "Founding Future Youth Clubs & Expanding Union Work",
                     m2Desc: "Establishing 'Future Youth Clubs' across Lebanese University faculties in Beirut and the regions, promoting democratic dialogue and achieving leading student council results.",
                     m3Title: "Free University Transport & Academic Summary Bank",
                     m3Desc: "Operating university bus routes to ease commuting burdens from distant regions and launching the first free digital bank of summaries and past exams across faculties.",
-                    m4Title: "Student Solidarity During Crises & Remote Learning Support",
-                    m4Desc: "Standing by students during the economic crisis and pandemic through stationery drives, registration fee assistance, free online tutoring, and scholarship follow-ups.",
-                    m5Title: "Comprehensive Digital Transformation & Secure Student Portal",
-                    m5Desc: "Launching the integrated digital platform for Future Youth at the Lebanese University to address student issues with full privacy and modernize campus services.",
+                    m4Title: "Supporting University Labs & Career Guidance Programs",
+                    m4Desc: "Launching annual career fairs connecting Lebanese University graduates with private institutions and upgrading technical equipment across university branches.",
+                    m5Title: "Student Solidarity During Crises & Remote Learning Support",
+                    m5Desc: "Standing by students during the economic crisis and pandemic through stationery drives, registration fee assistance, free online tutoring, and scholarship follow-ups.",
+                    m6Title: "Comprehensive Digital Transformation & Secure Student Portal",
+                    m6Desc: "Launching the integrated digital platform for Future Youth at the Lebanese University to address student issues with full privacy and modernize campus services.",
                     campBadge: "Campus Presence",
                     campTitle: "Branches & Faculties",
                     campSubtitle: "Meet branch coordinators and candidate lists across the various campuses and branches of the Lebanese University.",
@@ -1725,54 +1798,108 @@
                     listEn: "Youth Initiative List (Candidate: Bilal Araji)",
                     pointsAr: [
                         "إطلاق حاضنة أعمال لدعم المشاريع الصغيرة والريادية لطلاب البقاع.",
-                        "تنظيم دورات تدريبية في المحاسبة الرقمية، التسويق، وريادة الأعمال.",
-                        "تأمين فرص تدريب ميداني في المصارف والشركات التجارية في البقاع.",
-                        "توفير ملخصات شاملة وتمارين محلولة لكافة مواد الاقتصاد والإدارة."
+                        "تأمين فرص تدريب مصرفي ومحاسبي لطلاب السنوات النهائية في مؤسسات البقاع.",
+                        "توفير بنك ملخصات ودورات تقوية في المحاسبة والاقتصاد والإدارة.",
+                        "تنظيم ندوات اقتصادية وورش عمل حول ريادة الأعمال والتسويق الرقمي."
                     ],
                     pointsEn: [
-                        "Launching a business incubator to support student startups in the Beqaa.",
-                        "Organizing training workshops in digital accounting, marketing, and entrepreneurship.",
-                        "Securing field internships at banks and commercial enterprises in the Beqaa.",
-                        "Providing comprehensive summaries and solved exercises for Economics & Business courses."
+                        "Launching a business incubator to support small startups for Beqaa students.",
+                        "Securing banking and accounting internships for senior students in Beqaa institutions.",
+                        "Providing a summary bank and tutoring sessions in accounting, economics, and management.",
+                        "Organizing economic seminars and workshops on entrepreneurship and digital marketing."
                     ]
                 }
             ];
 
-            // 1. وظيفة تبديل اللغة الفورية (عربي / EN)
+            // 1. نظام الترجمة الفورية (عربي / EN) وتبديل اتجاه الصفحة
             const langToggleBtn = document.getElementById('lang-toggle-btn');
             const langBtnText = document.getElementById('lang-btn-text');
 
             function applyLanguage(lang) {
                 currentLang = lang;
                 const isAr = lang === 'ar';
-                document.documentElement.lang = lang;
+                document.documentElement.lang = isAr ? 'ar' : 'en';
                 document.documentElement.dir = isAr ? 'rtl' : 'ltr';
                 langBtnText.textContent = isAr ? 'EN' : 'عربي';
 
-                // ترجمة كافة العناصر التي تحمل data-i18n
+                const dict = translations[lang];
                 document.querySelectorAll('[data-i18n]').forEach(el => {
                     const key = el.getAttribute('data-i18n');
-                    if (translations[lang][key]) {
-                        el.textContent = translations[lang][key];
+                    if (dict[key]) {
+                        el.textContent = dict[key];
                     }
                 });
 
-                // ترجمة الـ Placeholders
                 document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
                     const key = el.getAttribute('data-i18n-placeholder');
-                    if (translations[lang][key]) {
-                        el.setAttribute('placeholder', translations[lang][key]);
+                    if (dict[key]) {
+                        el.setAttribute('placeholder', dict[key]);
                     }
+                });
+
+                const officialContactEl = document.getElementById('official-contact-text');
+                if (officialContactEl) {
+                    officialContactEl.textContent = isAr
+                        ? 'للاستعلام يرجى مراجعة: AI Officer in Future Youth – Lebanese University Sector'
+                        : 'For inquiries, please contact: AI Officer in Future Youth – Lebanese University Sector';
+                }
+            }
+
+            if (langToggleBtn) {
+                langToggleBtn.addEventListener('click', () => {
+                    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
                 });
             }
 
-            langToggleBtn.addEventListener('click', () => {
-                applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-            });
-
-            // 2. قائمة الموبايل (Mobile Drawer)
+            // 2. قائمة الموبايل (Mobile Drawer) والتبديل بين الصفحة الرئيسية وصفحة التاريخ
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
+            const mainLandingView = document.getElementById('main-landing-view');
+            const historyPageView = document.getElementById('history-page-view');
+
+            function showHistoryPage() {
+                mainLandingView.classList.add('hidden');
+                historyPageView.classList.remove('hidden');
+                mobileMenu.classList.add('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showMainPage(targetHash) {
+                historyPageView.classList.add('hidden');
+                mainLandingView.classList.remove('hidden');
+                mobileMenu.classList.add('hidden');
+                if (targetHash && targetHash.startsWith('#')) {
+                    const el = document.querySelector(targetHash);
+                    if (el) {
+                        setTimeout(() => {
+                            el.scrollIntoView({ behavior: 'smooth' });
+                        }, 40);
+                    }
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            }
+
+            ['open-history-nav-btn', 'hero-open-history-btn', 'mobile-open-history-btn', 'footer-open-history-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', showHistoryPage);
+            });
+
+            ['back-to-home-top-btn', 'back-to-home-bottom-btn'].forEach(id => {
+                const btn = document.getElementById(id);
+                if (btn) btn.addEventListener('click', () => showMainPage('#home'));
+            });
+
+            document.querySelectorAll('.view-switch-home').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (!historyPageView.classList.contains('hidden')) {
+                        e.preventDefault();
+                        showMainPage(href);
+                    }
+                });
+            });
+
             mobileMenuBtn.addEventListener('click', () => {
                 mobileMenu.classList.toggle('hidden');
             });
