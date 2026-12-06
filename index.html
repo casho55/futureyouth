@@ -1,0 +1,831 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قطاع الشباب في تيار المستقبل – دائرة الجامعة اللبنانية</title>
+    <!-- تحميل مكتبة Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo و Tajawal من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- أيقونات FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- إعدادات الهوية البصرية وألوان تيار المستقبل في Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        future: {
+                            dark: '#003566',
+                            royal: '#004B8D',
+                            deep: '#002244',
+                            blue: '#0088CE',
+                            sky: '#38BDF8',
+                            light: '#F0F7FF',
+                            gold: '#F59E0B',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(0, 75, 141, 0.08)',
+                        'glow': '0 10px 25px -5px rgba(0, 136, 206, 0.35)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.96); }
+            to { opacity: 1; transform: scale(1); }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-future-blue selection:text-white">
+
+    <!-- شريط التنقل العلوي (Navbar) -->
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 sm:h-24">
+                <!-- الشعارين الرسميين المدمجين (Inline SVG) والعنوان -->
+                <a href="#home" class="flex items-center gap-2.5 sm:gap-3.5 group">
+                    <!-- الشعار الأول: تيار المستقبل - قطاع الشباب -->
+                    <div class="h-12 w-14 sm:h-14 sm:w-16 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-1.5 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-future-blue/50 transition-all">
+                        <svg viewBox="0 0 240 165" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تيار المستقبل - قطاع الشباب">
+                            <g transform="translate(8, 6)">
+                                <path d="M 4 12 C 30 3, 55 21, 88 12 L 103 66 C 70 75, 45 57, 19 66 L 14 48 A 14 14 0 0 0 8 30 Z" fill="#0088CE"/>
+                                <path d="M 8 32 A 11 11 0 0 1 13 46 Z" fill="#0088CE"/>
+                                <polygon points="10,27 12,17 17,26" fill="#FFFFFF"/>
+                                <polygon points="18,28 26,20 23,31" fill="#FFFFFF"/>
+                                <polygon points="23,34 34,30 25,39" fill="#FFFFFF"/>
+                                <polygon points="24,42 35,44 23,47" fill="#FFFFFF"/>
+                                <polygon points="20,49 28,57 17,52" fill="#FFFFFF"/>
+                                <polygon points="13,52 16,62 10,53" fill="#FFFFFF"/>
+                                <polygon points="7,51 5,60 4,50" fill="#FFFFFF"/>
+                            </g>
+                            <text x="120" y="114" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="33" fill="#111827" letter-spacing="-0.5">تيّار المستقبل</text>
+                            <text x="120" y="148" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="24" fill="#1E293B">قطاع الشباب</text>
+                        </svg>
+                    </div>
+
+                    <!-- الشعار الثاني: نادي شباب المستقبل - في الجامعة اللبنانية بيروت -->
+                    <div class="h-12 w-12 sm:h-14 sm:w-14 rounded-2xl bg-white border border-slate-200/90 shadow-sm p-1 flex items-center justify-center shrink-0 group-hover:scale-105 group-hover:border-future-blue/50 transition-all">
+                        <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نادي شباب المستقبل - في الجامعة اللبنانية بيروت">
+                            <path d="M 38 30 L 82 30 L 66 130 L 42 122 Q 36 120 36 112 L 36 36 Q 36 30 42 30 Z" fill="#F59E0B"/>
+                            <path d="M 76 144 C 54 114, 52 66, 76 22 C 62 66, 66 102, 86 114 C 102 104, 112 72, 119 26 L 125 26 C 118 82, 108 118, 92 144 Z" fill="#004B8D"/>
+                            <ellipse cx="83" cy="68" rx="13" ry="16" transform="rotate(-12 83 68)" fill="#004B8D"/>
+                            <path d="M 122 14 C 126 14, 127 32, 123 78 L 118 78 C 119 32, 120 14, 122 14 Z" fill="#004B8D"/>
+                            <polygon points="117,98 124,98 129,124 119,144 111,124" fill="#002244"/>
+                            <circle cx="120" cy="118" r="2.5" fill="#FFFFFF"/>
+                            <line x1="120" y1="120" x2="119" y2="144" stroke="#FFFFFF" stroke-width="1.5"/>
+                            <path d="M 127 34 C 156 34, 178 52, 206 44 L 196 108 C 168 116, 146 98, 120 102 Z" fill="#0088CE"/>
+                            <path d="M 124 55 A 13 13 0 0 1 122 81 Z" fill="#0088CE"/>
+                            <polygon points="124,52 128,41 132,53" fill="#FFFFFF"/>
+                            <polygon points="133,55 142,46 138,59" fill="#FFFFFF"/>
+                            <polygon points="138,63 150,60 139,69" fill="#FFFFFF"/>
+                            <polygon points="137,72 149,76 136,78" fill="#FFFFFF"/>
+                            <polygon points="131,80 139,90 127,83" fill="#FFFFFF"/>
+                            <polygon points="123,83 125,94 120,84" fill="#FFFFFF"/>
+                            <path d="M 22 168 C 58 150, 94 156, 118 176 C 92 164, 58 164, 22 168 Z" fill="#004B8D"/>
+                            <path d="M 34 156 C 64 142, 96 150, 118 172 C 94 156, 64 152, 34 156 Z" fill="#0088CE"/>
+                            <path d="M 218 168 C 182 150, 146 156, 122 176 C 148 164, 182 164, 218 168 Z" fill="#004B8D"/>
+                            <path d="M 206 156 C 176 142, 144 150, 122 172 C 146 156, 176 152, 206 156 Z" fill="#0088CE"/>
+                            <text x="120" y="204" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="23" fill="#002244">نادي شباب المستقبل</text>
+                            <line x1="26" y1="223" x2="46" y2="223" stroke="#0088CE" stroke-width="2" stroke-linecap="round"/>
+                            <text x="120" y="227" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="700" font-size="12.5" fill="#002244">في الجامعة اللبنانية بيروت</text>
+                            <line x1="194" y1="223" x2="214" y2="223" stroke="#0088CE" stroke-width="2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+
+                    <!-- العنوان الرسمي -->
+                    <div class="pr-1">
+                        <span class="block text-sm sm:text-lg font-extrabold text-future-dark leading-tight">قطاع الشباب في تيار المستقبل</span>
+                        <span class="block text-[11px] sm:text-sm font-bold text-future-blue">دائرة الجامعة اللبنانية</span>
+                    </div>
+                </a>
+
+                <!-- روابط سطح المكتب -->
+                <nav class="hidden md:flex items-center gap-7 font-bold text-slate-700">
+                    <a href="#home" class="hover:text-future-blue transition-colors">من نحن</a>
+                    <a href="#pillars" class="hover:text-future-blue transition-colors">ركائزنا</a>
+                    <a href="#elections" class="hover:text-future-blue transition-colors">الانتخابات الطلابية</a>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-future-blue text-white hover:bg-future-royal transition-all shadow-sm hover:shadow-md flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-300"></i>
+                        <span>تواصل بسرية</span>
+                    </a>
+                </nav>
+
+                <!-- زر القائمة للموبايل -->
+                <button id="mobile-menu-btn" aria-label="القائمة" class="md:hidden p-3 rounded-xl text-future-dark hover:bg-future-light transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الموبايل المنسدلة -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#home" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">من نحن</a>
+            <a href="#pillars" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">ركائزنا وخدماتنا</a>
+            <a href="#elections" class="mobile-link block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الانتخابات الطلابية</a>
+            <a href="#contact" class="mobile-link block px-4 py-3 rounded-xl font-bold bg-future-blue text-white text-center mt-2">تواصل بسرية</a>
+        </div>
+    </header>
+
+    <!-- 1. القسم الترحيبي والتعريف عنا (Hero & About Us) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-bl from-future-dark via-future-royal to-future-deep text-white pt-14 pb-24 lg:pt-20 lg:pb-32">
+        <!-- عناصر خلفية هندسية -->
+        <div class="absolute inset-0 opacity-15 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 rounded-full bg-future-blue blur-3xl"></div>
+            <div class="absolute bottom-0 right-1/4 w-80 h-80 rounded-full bg-future-sky blur-3xl"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- النص الترحيبي -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2.5 bg-white/10 border border-white/20 backdrop-blur-md px-4 py-2 rounded-full shadow-md">
+                        <span class="w-2.5 h-2.5 rounded-full bg-future-gold animate-pulse"></span>
+                        <span class="text-future-sky text-xs sm:text-sm font-extrabold">
+                            نادي شباب المستقبل – دائرة الجامعة اللبنانية
+                        </span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight tracking-tight">
+                        قطاع الشباب في تيار المستقبل – <span class="text-future-sky block sm:inline">دائرة الجامعة اللبنانية</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl text-blue-100 leading-relaxed font-medium bg-white/5 p-6 rounded-2xl border border-white/10 backdrop-blur-sm">
+                        "قطاع الشباب في تيار المستقبل – دائرة الجامعة اللبنانية، مسرورون بالعمل معكم! في هذا الموقع سنسهّل معالجة قضايا الطلاب ومتطلباتهم وفقاً لاحترام معايير الخصوصية الكاملة لكل طالب وطالبة."
+                    </p>
+
+                    <!-- الأزرار التفاعلية -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#pillars" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white text-future-dark font-extrabold text-base hover:bg-future-light transition-all shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-layer-group text-future-blue"></i>
+                            <span>ركائزنا وخدماتنا</span>
+                        </a>
+                        <a href="#elections" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-future-gold text-future-deep font-extrabold text-base hover:bg-amber-400 transition-all shadow-lg hover:-translate-y-0.5 flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-check-to-slot"></i>
+                            <span>لماذا تنتخبنا؟</span>
+                        </a>
+                        <a href="#contact" class="w-full sm:w-auto px-7 py-4 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/30 text-white font-bold text-base transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-lock text-future-sky"></i>
+                            <span>تواصل بسرية</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة بصرية تعرض الشعارين الرسميين بوضوح -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-6">
+                        <!-- حاوية الشعارين الرسميين (Inline SVG) -->
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-md flex items-center justify-around gap-4 border border-blue-100">
+                            <div class="flex flex-col items-center text-center flex-1">
+                                <svg viewBox="0 0 240 165" class="h-20 sm:h-24 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تيار المستقبل - قطاع الشباب">
+                                    <g transform="translate(8, 6)">
+                                        <path d="M 4 12 C 30 3, 55 21, 88 12 L 103 66 C 70 75, 45 57, 19 66 L 14 48 A 14 14 0 0 0 8 30 Z" fill="#0088CE"/>
+                                        <path d="M 8 32 A 11 11 0 0 1 13 46 Z" fill="#0088CE"/>
+                                        <polygon points="10,27 12,17 17,26" fill="#FFFFFF"/>
+                                        <polygon points="18,28 26,20 23,31" fill="#FFFFFF"/>
+                                        <polygon points="23,34 34,30 25,39" fill="#FFFFFF"/>
+                                        <polygon points="24,42 35,44 23,47" fill="#FFFFFF"/>
+                                        <polygon points="20,49 28,57 17,52" fill="#FFFFFF"/>
+                                        <polygon points="13,52 16,62 10,53" fill="#FFFFFF"/>
+                                        <polygon points="7,51 5,60 4,50" fill="#FFFFFF"/>
+                                    </g>
+                                    <text x="120" y="114" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="33" fill="#111827" letter-spacing="-0.5">تيّار المستقبل</text>
+                                    <text x="120" y="148" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="24" fill="#1E293B">قطاع الشباب</text>
+                                </svg>
+                            </div>
+                            <div class="h-16 w-px bg-slate-200"></div>
+                            <div class="flex flex-col items-center text-center flex-1">
+                                <svg viewBox="0 0 240 240" class="h-20 sm:h-24 w-auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نادي شباب المستقبل - في الجامعة اللبنانية بيروت">
+                                    <path d="M 38 30 L 82 30 L 66 130 L 42 122 Q 36 120 36 112 L 36 36 Q 36 30 42 30 Z" fill="#F59E0B"/>
+                                    <path d="M 76 144 C 54 114, 52 66, 76 22 C 62 66, 66 102, 86 114 C 102 104, 112 72, 119 26 L 125 26 C 118 82, 108 118, 92 144 Z" fill="#004B8D"/>
+                                    <ellipse cx="83" cy="68" rx="13" ry="16" transform="rotate(-12 83 68)" fill="#004B8D"/>
+                                    <path d="M 122 14 C 126 14, 127 32, 123 78 L 118 78 C 119 32, 120 14, 122 14 Z" fill="#004B8D"/>
+                                    <polygon points="117,98 124,98 129,124 119,144 111,124" fill="#002244"/>
+                                    <circle cx="120" cy="118" r="2.5" fill="#FFFFFF"/>
+                                    <line x1="120" y1="120" x2="119" y2="144" stroke="#FFFFFF" stroke-width="1.5"/>
+                                    <path d="M 127 34 C 156 34, 178 52, 206 44 L 196 108 C 168 116, 146 98, 120 102 Z" fill="#0088CE"/>
+                                    <path d="M 124 55 A 13 13 0 0 1 122 81 Z" fill="#0088CE"/>
+                                    <polygon points="124,52 128,41 132,53" fill="#FFFFFF"/>
+                                    <polygon points="133,55 142,46 138,59" fill="#FFFFFF"/>
+                                    <polygon points="138,63 150,60 139,69" fill="#FFFFFF"/>
+                                    <polygon points="137,72 149,76 136,78" fill="#FFFFFF"/>
+                                    <polygon points="131,80 139,90 127,83" fill="#FFFFFF"/>
+                                    <polygon points="123,83 125,94 120,84" fill="#FFFFFF"/>
+                                    <path d="M 22 168 C 58 150, 94 156, 118 176 C 92 164, 58 164, 22 168 Z" fill="#004B8D"/>
+                                    <path d="M 34 156 C 64 142, 96 150, 118 172 C 94 156, 64 152, 34 156 Z" fill="#0088CE"/>
+                                    <path d="M 218 168 C 182 150, 146 156, 122 176 C 148 164, 182 164, 218 168 Z" fill="#004B8D"/>
+                                    <path d="M 206 156 C 176 142, 144 150, 122 172 C 146 156, 176 152, 206 156 Z" fill="#0088CE"/>
+                                    <text x="120" y="204" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="23" fill="#002244">نادي شباب المستقبل</text>
+                                    <line x1="26" y1="223" x2="46" y2="223" stroke="#0088CE" stroke-width="2" stroke-linecap="round"/>
+                                    <text x="120" y="227" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="700" font-size="12.5" fill="#002244">في الجامعة اللبنانية بيروت</text>
+                                    <line x1="194" y1="223" x2="214" y2="223" stroke="#0088CE" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between border-b border-white/15 pb-4">
+                            <div class="flex items-center gap-3">
+                                <div class="w-11 h-11 rounded-xl bg-future-blue/30 flex items-center justify-center text-future-sky">
+                                    <i class="fa-solid fa-user-shield text-xl"></i>
+                                </div>
+                                <div>
+                                    <h2 class="font-bold text-lg text-white">منصة الطالب الآمنة</h2>
+                                    <p class="text-xs text-blue-200">سرية تامة • دعم أكاديمي • تمثيل حقيقي</p>
+                                </div>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-400/30">
+                                متاح 24/7
+                            </span>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-future-deep/70 p-4 rounded-2xl border border-white/10">
+                                <i class="fa-solid fa-shield-cat text-future-sky text-2xl mb-2"></i>
+                                <div class="font-extrabold text-xl text-white">100%</div>
+                                <div class="text-xs text-blue-200">حماية وخصوصية البيانات</div>
+                            </div>
+                            <div class="bg-future-deep/70 p-4 rounded-2xl border border-white/10">
+                                <i class="fa-solid fa-book-open-reader text-future-gold text-2xl mb-2"></i>
+                                <div class="font-extrabold text-xl text-white">+كليات</div>
+                                <div class="text-xs text-blue-200">ملخصات ومواكبة شاملة</div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white/5 rounded-2xl p-4 text-sm text-blue-100 flex items-start gap-3">
+                            <i class="fa-solid fa-circle-info text-future-sky mt-1"></i>
+                            <p>يمكنك إرسال أي استفسار أكاديمي أو إداري أو اقتراح دون الحاجة لذكر اسمك، وسيتم متابعته بأقصى درجات الجدية والسرية.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. ركائز عملنا الخمس (5 بطاقات تفاعلية) -->
+    <section id="pillars" class="py-20 lg:py-28 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16 space-y-4">
+            <span class="inline-block px-4 py-1.5 rounded-full bg-future-light text-future-blue font-bold text-sm">
+                رؤيتنا وأولوياتنا الطلابية
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-future-dark">
+                ركائز عملنا الخمس
+            </h2>
+            <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                نضع مصلحة الطالب في صلب أولوياتنا من خلال خمس ركائز أساسية تضمن لك تجربة جامعية ناجحة، آمنة، وغنية بالفرص.
+            </p>
+        </div>
+
+        <!-- شبكة البطاقات الخمس -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <!-- البطاقة 1: الخصوصية والأمان التام -->
+            <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:border-future-blue/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-future-light text-future-blue group-hover:bg-future-blue group-hover:text-white transition-colors flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-user-lock"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-future-dark mb-3">
+                        1. الخصوصية والأمان التام
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        حماية بيانات الطلاب وضمان سرية تامة في كل استفسار أو طلب دون كشف الهوية؛ حيث تُعامل جميع الرسائل والشكاوى وفق أعلى معايير الأمان الرقمي، ليتمكن كل طالب وطالبة من التعبير وطلب الدعم بكل راحة بال.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-future-blue">
+                    <span>تشفير وسرية مطلقة</span>
+                    <i class="fa-solid fa-shield-check text-base"></i>
+                </div>
+            </div>
+
+            <!-- البطاقة 2: المساعدة في الدروس وتقديم ملخصات -->
+            <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:border-future-blue/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-future-light text-future-blue group-hover:bg-future-blue group-hover:text-white transition-colors flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-book-bookmark"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-future-dark mb-3">
+                        2. المساعدة في الدروس وتقديم ملخصات
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        بنك ملخصات شاملة، شروحات مبسطة، ونماذج امتحانات لمختلف الكليات والفروع في الجامعة اللبنانية، بهدف تسهيل الدراسة ومساعدة الطلاب على تجاوز الصعوبات الأكاديمية وتحقيق التفوق.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-future-blue">
+                    <span>بنك ملخصات ودورات مجاني</span>
+                    <i class="fa-solid fa-graduation-cap text-base"></i>
+                </div>
+            </div>
+
+            <!-- البطاقة 3: العمل على التنوع في النشاطات -->
+            <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:border-future-blue/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-future-light text-future-blue group-hover:bg-future-blue group-hover:text-white transition-colors flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-icons"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-future-dark mb-3">
+                        3. العمل على التنوع في النشاطات
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        تنظيم ندوات ثقافية، ورش عمل، دورات تدريبية، وأنشطة رياضية واجتماعية تفاعلية تكسر روتين الدراسة وتصقل مهارات الطلاب الشخصية والمهنية وتجمعهم بروح شبابية إيجابية واحدة.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-future-blue">
+                    <span>ثقافة • رياضة • ورش عمل</span>
+                    <i class="fa-solid fa-sparkles text-base"></i>
+                </div>
+            </div>
+
+            <!-- البطاقة 4: مواكبة الطلاب من البداية حتى النهاية -->
+            <div class="group bg-white rounded-3xl p-8 border border-slate-200/80 shadow-soft hover:border-future-blue/40 hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between">
+                <div>
+                    <div class="w-14 h-14 rounded-2xl bg-future-light text-future-blue group-hover:bg-future-blue group-hover:text-white transition-colors flex items-center justify-center text-2xl mb-6">
+                        <i class="fa-solid fa-compass"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-future-dark mb-3">
+                        4. مواكبة الطلاب من البداية حتى النهاية
+                    </h3>
+                    <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+                        توجيه وإرشاد أكاديمي وإداري مستمر منذ التسجيل واختيار الاختصاص، مروراً بمتابعة شؤون الطلاب وحل العقبات اليومية، وحتى التخرج والاستعداد للدخول بقوة إلى سوق العمل.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-xs font-bold text-future-blue">
+                    <span>توجيه مستمر حتى التخرج</span>
+                    <i class="fa-solid fa-route text-base"></i>
+                </div>
+            </div>
+
+            <!-- البطاقة 5: الانتخابات الطلابية وحماية الحقوق -->
+            <div class="group bg-gradient-to-br from-future-royal to-future-blue text-white rounded-3xl p-8 shadow-soft hover:-translate-y-1.5 transition-all duration-300 flex flex-col justify-between md:col-span-2 lg:col-span-2">
+                <div>
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-white/15 text-future-sky flex items-center justify-center text-2xl">
+                            <i class="fa-solid fa-scale-balanced"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-future-gold/20 text-future-gold text-xs font-bold border border-future-gold/30">
+                            ركيزة أساسية
+                        </span>
+                    </div>
+                    <h3 class="text-xl sm:text-2xl font-extrabold mb-3">
+                        5. الانتخابات الطلابية وحماية الحقوق
+                    </h3>
+                    <p class="text-blue-100 leading-relaxed text-sm sm:text-base">
+                        الدفاع عن حقوق الطلاب داخل الجامعة، دعم التلاميذ في قضاياهم الأكاديمية والمعيشية، وضمان تمثيل طلابي فاعل ونزيه يوصل صوت التلاميذ الحر إلى المجالس التمثيلية ويصون الجامعة اللبنانية.
+                    </p>
+                </div>
+                <div class="mt-6 pt-4 border-t border-white/15 flex flex-wrap items-center justify-between gap-4">
+                    <span class="text-xs font-bold text-future-sky">حماية الحقوق • دعم التلاميذ • صون الجامعة الوطنية</span>
+                    <a href="#elections" class="inline-flex items-center gap-2 text-sm font-bold text-white hover:text-future-gold transition-colors">
+                        <span>لماذا تنتخبنا؟</span>
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3. قسم الانتخابات الطلابية: لماذا تنتخبنا؟ -->
+    <section id="elections" class="py-20 lg:py-28 bg-future-light/70 border-y border-blue-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-soft border border-blue-100 relative overflow-hidden">
+                <!-- زخرفة خلفية -->
+                <div class="absolute top-0 left-0 w-64 h-64 bg-future-blue/5 rounded-br-full pointer-events-none"></div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
+                    <!-- العمود الأيمن: العنوان والدعوة للتصويت -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-future-blue/10 text-future-blue font-bold text-sm">
+                            <i class="fa-solid fa-check-double"></i>
+                            <span>صوتك أمانة ومستقبل</span>
+                        </div>
+                        <h2 class="text-3xl sm:text-4xl font-black text-future-dark leading-tight">
+                            الانتخابات الطلابية: <br>
+                            <span class="text-future-blue">لماذا تنتخبنا؟</span>
+                        </h2>
+                        <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                            لأن صوتك هو القوة التي تصنع التغيير داخل كليتك، ولأن الجامعة اللبنانية تستحق ممثلين يحملون هموم الطلاب بصدق ومسؤولية.
+                        </p>
+
+                        <!-- زر تفاعلي يفتح نافذة منبثقة (Modal) -->
+                        <div class="pt-2">
+                            <button id="open-support-modal" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-l from-future-blue to-future-royal text-white font-extrabold text-base hover:shadow-glow transition-all flex items-center justify-center gap-3 cursor-pointer">
+                                <i class="fa-solid fa-bullhorn text-future-gold"></i>
+                                <span>أعلن دعمك / شاركنا رأيك</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- العمود الأيسر: المحاور الأربعة -->
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- المحور 1 -->
+                        <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-2xl border border-slate-200/80 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-future-blue text-white flex items-center justify-center font-black text-lg mb-4">
+                                01
+                            </div>
+                            <h3 class="text-lg font-extrabold text-future-dark mb-2">صوت الطالب الحر</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                صوتك يصل إلى الإدارة ومجالس الكليات بكل جرأة وصدق، ليمثل تطلعات التلاميذ دون أي مساومات على حقوقهم.
+                            </p>
+                        </div>
+
+                        <!-- المحور 2 -->
+                        <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-2xl border border-slate-200/80 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-future-blue text-white flex items-center justify-center font-black text-lg mb-4">
+                                02
+                            </div>
+                            <h3 class="text-lg font-extrabold text-future-dark mb-2">إنجازات ملموسة</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                عملنا مستمر على مدار السنة في تأمين الملخصات، حل المشاكل الإدارية، وتنظيم الأنشطة الطلابية الهادفة.
+                            </p>
+                        </div>
+
+                        <!-- المحور 3 -->
+                        <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-2xl border border-slate-200/80 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-future-blue text-white flex items-center justify-center font-black text-lg mb-4">
+                                03
+                            </div>
+                            <h3 class="text-lg font-extrabold text-future-dark mb-2">الدفاع عن الجامعة اللبنانية</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                نناضل لصون مجانية التعليم العالي، تعزيز جودة التعليم الأكاديمي، وتطوير المختبرات والخدمات في كافة الفروع.
+                            </p>
+                        </div>
+
+                        <!-- المحور 4 -->
+                        <div class="bg-slate-50 hover:bg-future-light/60 p-6 rounded-2xl border border-slate-200/80 transition-colors">
+                            <div class="w-11 h-11 rounded-xl bg-future-blue text-white flex items-center justify-center font-black text-lg mb-4">
+                                04
+                            </div>
+                            <h3 class="text-lg font-extrabold text-future-dark mb-2">الشفافية والمسؤولية</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                وضوح تام في العمل الطلابي وأبواب مفتوحة دائماً للاستماع إلى آراء الطلاب ومقترحاتهم ومحاسبة ممثليهم.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم التواصل السري وتقديم الطلبات -->
+    <section id="contact" class="py-20 lg:py-28 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+            <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-emerald-50 text-emerald-700 font-bold text-sm border border-emerald-200">
+                <i class="fa-solid fa-lock"></i>
+                <span>قناة تواصل سرية ومؤمّنة بالكامل</span>
+            </span>
+            <h2 class="text-3xl sm:text-4xl font-black text-future-dark">
+                التواصل السري وتقديم الطلبات
+            </h2>
+            <p class="text-slate-600 text-base">
+                اختر نوع الخدمة المطلوبة وأرسل طلبك بكل أمان؛ يمكنك تفعيل الوضع المجهول لإخفاء بياناتك الشخصية نهائياً.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-soft border border-slate-200/80">
+            <!-- رسالة التأكيد عند الإرسال -->
+            <div id="form-success-msg" class="hidden mb-8 p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 flex items-start gap-4">
+                <div class="w-10 h-10 rounded-full bg-emerald-500 text-white flex items-center justify-center shrink-0 mt-0.5">
+                    <i class="fa-solid fa-check text-lg"></i>
+                </div>
+                <div class="space-y-1">
+                    <h4 class="font-extrabold text-lg">تم استلام طلبك بنجاح وسرية تامة!</h4>
+                    <p class="text-sm text-emerald-800 leading-relaxed" id="success-details">
+                        شكراً لتواصلك مع قطاع الشباب في تيار المستقبل – دائرة الجامعة اللبنانية. سيقوم فريقنا بمتابعة طلبك وفق أعلى معايير الخصوصية.
+                    </p>
+                    <button type="button" id="reset-form-btn" class="mt-2 inline-block text-sm font-bold text-emerald-700 underline hover:text-emerald-950">
+                        تقديم طلب أو رسالة أخرى
+                    </button>
+                </div>
+            </div>
+
+            <form id="confidential-form" class="space-y-6">
+                <!-- زر تبديل لتفعيل الوضع المجهول (Anonymous) -->
+                <div class="bg-future-light/70 p-4 sm:p-5 rounded-2xl border border-blue-200/70 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div class="flex items-start gap-3">
+                        <i class="fa-solid fa-user-secret text-future-blue text-2xl mt-0.5"></i>
+                        <div>
+                            <label for="anonymous-toggle" class="font-extrabold text-future-dark cursor-pointer block">
+                                تفعيل الوضع المجهول (Anonymous)
+                            </label>
+                            <p class="text-xs text-slate-600">عند التفعيل يتم إخفاء حقول الاسم والبيانات الشخصية لتأكيد الخصوصية الكاملة.</p>
+                        </div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer self-end sm:self-center">
+                        <input type="checkbox" id="anonymous-toggle" class="sr-only peer">
+                        <div class="w-14 h-7 bg-slate-300 peer-focus:outline-none rounded-full peer peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:right-[4px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-6 after:w-6 after:transition-all peer-checked:bg-future-blue"></div>
+                    </label>
+                </div>
+
+                <!-- الحقول الشخصية (تُخفى عند تفعيل الوضع المجهول) -->
+                <div id="identity-fields" class="grid grid-cols-1 sm:grid-cols-2 gap-6 transition-all">
+                    <div>
+                        <label for="student-name" class="block text-sm font-bold text-slate-700 mb-2">الاسم الكامل (اختياري)</label>
+                        <input type="text" id="student-name" placeholder="أدخل اسمك..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-future-blue focus:ring-2 focus:ring-future-blue/20 outline-none transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                    <div>
+                        <label for="student-contact" class="block text-sm font-bold text-slate-700 mb-2">رقم الهاتف أو البريد للتواصل (اختياري)</label>
+                        <input type="text" id="student-contact" placeholder="03 / 70 ... أو البريد الإلكتروني" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-future-blue focus:ring-2 focus:ring-future-blue/20 outline-none transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                </div>
+
+                <!-- الكلية ونوع الخدمة -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div>
+                        <label for="faculty" class="block text-sm font-bold text-slate-700 mb-2">الكلية والفرع في الجامعة اللبنانية</label>
+                        <input type="text" id="faculty" required placeholder="مثال: كلية العلوم - الفرع الأول" class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-future-blue focus:ring-2 focus:ring-future-blue/20 outline-none transition-all bg-slate-50 focus:bg-white">
+                    </div>
+                    <div>
+                        <label for="topic" class="block text-sm font-bold text-slate-700 mb-2">نوع الخدمة</label>
+                        <select id="topic" required class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-future-blue focus:ring-2 focus:ring-future-blue/20 outline-none transition-all bg-slate-50 focus:bg-white font-semibold text-slate-700">
+                            <option value="ملخصات دروس">📚 ملخصات دروس</option>
+                            <option value="توجيه أكاديمي">🧭 توجيه أكاديمي</option>
+                            <option value="اقتراح نشاط">🎯 اقتراح نشاط</option>
+                            <option value="شكوى / حماية حقوق">⚖️ شكوى / حماية حقوق</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- تفاصيل الطلب -->
+                <div>
+                    <label for="message" class="block text-sm font-bold text-slate-700 mb-2">تفاصيل الطلب أو الرسالة</label>
+                    <textarea id="message" rows="4" required placeholder="اكتب تفاصيل طلبك هنا بكل حرية واطمئنان..." class="w-full px-4 py-3.5 rounded-xl border border-slate-300 focus:border-future-blue focus:ring-2 focus:ring-future-blue/20 outline-none transition-all bg-slate-50 focus:bg-white"></textarea>
+                </div>
+
+                <!-- زر الإرسال -->
+                <button type="submit" class="w-full py-4 rounded-2xl bg-future-blue hover:bg-future-royal text-white font-extrabold text-lg shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-3 cursor-pointer">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span>إرسال الطلب بسرية تامة</span>
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 5. التذييل (Footer) وبيانات الاستعلام الرسمية -->
+    <footer class="bg-future-deep text-white pt-16 pb-10 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 pb-12 border-b border-white/10 items-center">
+                <!-- الهوية والشعارين الرسميين (Inline SVG) -->
+                <div class="lg:col-span-5 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-16 h-14 rounded-2xl bg-white p-1.5 flex items-center justify-center shadow-md shrink-0">
+                            <svg viewBox="0 0 240 165" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تيار المستقبل - قطاع الشباب">
+                                <g transform="translate(8, 6)">
+                                    <path d="M 4 12 C 30 3, 55 21, 88 12 L 103 66 C 70 75, 45 57, 19 66 L 14 48 A 14 14 0 0 0 8 30 Z" fill="#0088CE"/>
+                                    <path d="M 8 32 A 11 11 0 0 1 13 46 Z" fill="#0088CE"/>
+                                    <polygon points="10,27 12,17 17,26" fill="#FFFFFF"/>
+                                    <polygon points="18,28 26,20 23,31" fill="#FFFFFF"/>
+                                    <polygon points="23,34 34,30 25,39" fill="#FFFFFF"/>
+                                    <polygon points="24,42 35,44 23,47" fill="#FFFFFF"/>
+                                    <polygon points="20,49 28,57 17,52" fill="#FFFFFF"/>
+                                    <polygon points="13,52 16,62 10,53" fill="#FFFFFF"/>
+                                    <polygon points="7,51 5,60 4,50" fill="#FFFFFF"/>
+                                </g>
+                                <text x="120" y="114" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="33" fill="#111827">تيّار المستقبل</text>
+                                <text x="120" y="148" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="800" font-size="24" fill="#1E293B">قطاع الشباب</text>
+                            </svg>
+                        </div>
+                        <div class="w-14 h-14 rounded-2xl bg-white p-1 flex items-center justify-center shadow-md shrink-0">
+                            <svg viewBox="0 0 240 240" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="نادي شباب المستقبل - في الجامعة اللبنانية بيروت">
+                                <path d="M 38 30 L 82 30 L 66 130 L 42 122 Q 36 120 36 112 L 36 36 Q 36 30 42 30 Z" fill="#F59E0B"/>
+                                <path d="M 76 144 C 54 114, 52 66, 76 22 C 62 66, 66 102, 86 114 C 102 104, 112 72, 119 26 L 125 26 C 118 82, 108 118, 92 144 Z" fill="#004B8D"/>
+                                <ellipse cx="83" cy="68" rx="13" ry="16" transform="rotate(-12 83 68)" fill="#004B8D"/>
+                                <polygon points="117,98 124,98 129,124 119,144 111,124" fill="#002244"/>
+                                <path d="M 127 34 C 156 34, 178 52, 206 44 L 196 108 C 168 116, 146 98, 120 102 Z" fill="#0088CE"/>
+                                <polygon points="124,52 128,41 132,53" fill="#FFFFFF"/>
+                                <polygon points="133,55 142,46 138,59" fill="#FFFFFF"/>
+                                <polygon points="138,63 150,60 139,69" fill="#FFFFFF"/>
+                                <polygon points="137,72 149,76 136,78" fill="#FFFFFF"/>
+                                <path d="M 22 168 C 58 150, 94 156, 118 176 C 92 164, 58 164, 22 168 Z" fill="#004B8D"/>
+                                <path d="M 218 168 C 182 150, 146 156, 122 176 C 148 164, 182 164, 218 168 Z" fill="#004B8D"/>
+                                <text x="120" y="204" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="900" font-size="23" fill="#002244">نادي شباب المستقبل</text>
+                                <text x="120" y="227" text-anchor="middle" font-family="'Cairo', sans-serif" font-weight="700" font-size="12.5" fill="#002244">في الجامعة اللبنانية بيروت</text>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-black text-lg sm:text-xl text-white">قطاع الشباب في تيار المستقبل</h3>
+                            <p class="text-sm text-future-sky font-semibold">نادي شباب المستقبل – دائرة الجامعة اللبنانية</p>
+                        </div>
+                    </div>
+                    <p class="text-blue-200 text-sm leading-relaxed">
+                        منصة طلابية تهدف إلى خدمة طلاب الجامعة اللبنانية، مواكبتهم أكاديمياً واجتماعياً، وصون حقوقهم في بيئة تحترم الخصوصية الكاملة.
+                    </p>
+                </div>
+
+                <!-- بطاقة الاستعلام الرسمية المطلوبة -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white/5 border border-white/15 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div class="space-y-2">
+                            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-future-gold uppercase tracking-wider">
+                                <i class="fa-solid fa-headset"></i>
+                                <span>جهة الاستعلام والمتابعة الرسمية</span>
+                            </span>
+                            <p id="official-contact-text" dir="ltr" class="text-sm sm:text-base font-bold text-future-sky font-mono bg-future-dark/80 px-3.5 py-2 rounded-xl inline-block border border-white/10">
+                                For inquiries, please contact: AI Officer in Future Youth – Lebanese University Sector
+                            </p>
+                        </div>
+
+                        <div class="flex items-center gap-2 self-stretch sm:self-center shrink-0">
+                            <button type="button" id="copy-officer-btn" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-future-blue hover:bg-sky-600 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2 cursor-pointer">
+                                <i class="fa-regular fa-copy"></i>
+                                <span id="copy-btn-label">نسخ</span>
+                            </button>
+                            <a href="#contact" class="flex-1 sm:flex-initial px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-bold transition-colors flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-envelope"></i>
+                                <span>مراسلة</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- حقوق النشر -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-blue-300">
+                <p>© <span id="current-year">2026</span> قطاع الشباب في تيار المستقبل – دائرة الجامعة اللبنانية. جميع الحقوق محفوظة.</p>
+                <div class="flex items-center gap-6">
+                    <a href="#pillars" class="hover:text-white transition-colors">الخصوصية والأمان</a>
+                    <a href="#elections" class="hover:text-white transition-colors">الانتخابات الطلابية</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة (Modal) لإعلان الدعم ومشاركة الرأي -->
+    <div id="support-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-future-deep/80 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-[fadeIn_0.2s_ease-out]">
+            <button id="close-support-modal" aria-label="إغلاق" class="absolute top-5 left-5 w-10 h-10 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors cursor-pointer">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="flex items-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-future-light text-future-blue flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-hand-fist"></i>
+                </div>
+                <div>
+                    <h3 class="text-xl font-black text-future-dark">أعلن دعمك / شاركنا رأيك</h3>
+                    <p class="text-xs text-slate-500">معاً لصون حقوق الطلاب في الجامعة اللبنانية</p>
+                </div>
+            </div>
+
+            <div id="modal-success" class="hidden p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-center space-y-2 my-4">
+                <i class="fa-solid fa-circle-check text-3xl text-emerald-500"></i>
+                <h4 class="font-extrabold text-base">شكراً لدعمك وثقتك!</h4>
+                <p class="text-xs text-emerald-800">تم تسجيل صوتك ومقترحك الانتخابي بسرية تامة ضمن دائرة الجامعة اللبنانية.</p>
+            </div>
+
+            <form id="modal-support-form" class="space-y-4 mt-4">
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">الكلية / الفرع</label>
+                    <input type="text" required placeholder="مثال: كلية الحقوق والعلوم السياسية - الفرع الأول" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-future-blue outline-none text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-bold text-slate-700 mb-1.5">أبرز أولوية تتمنى أن نعمل عليها في كليتك</label>
+                    <textarea rows="3" required placeholder="شاركنا رأيك أو اقتراحك للبرنامج الانتخابي..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-future-blue outline-none text-sm"></textarea>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-500 bg-slate-50 p-3 rounded-xl">
+                    <i class="fa-solid fa-shield-halved text-future-blue"></i>
+                    <span>مشاركتك محمية بالكامل ولا تتطلب الإفصاح عن هويتك الشخصية.</span>
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-future-blue hover:bg-future-royal text-white font-extrabold text-base transition-colors cursor-pointer">
+                    تأكيد الدعم وإرسال الرأي
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- البرمجة التفاعلية (JavaScript) -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // تحديث السنة الحالية في التذييل
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. قائمة الموبايل
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    mobileMenu.classList.add('hidden');
+                });
+            });
+
+            // 2. تبديل الوضع المجهول (Anonymous) في نموذج التواصل
+            const anonymousToggle = document.getElementById('anonymous-toggle');
+            const identityFields = document.getElementById('identity-fields');
+            const studentNameInput = document.getElementById('student-name');
+            const studentContactInput = document.getElementById('student-contact');
+
+            anonymousToggle.addEventListener('change', (e) => {
+                if (e.target.checked) {
+                    identityFields.classList.add('hidden');
+                    studentNameInput.value = '';
+                    studentContactInput.value = '';
+                } else {
+                    identityFields.classList.remove('hidden');
+                }
+            });
+
+            // 3. معالجة إرسال نموذج التواصل السري
+            const confidentialForm = document.getElementById('confidential-form');
+            const formSuccessMsg = document.getElementById('form-success-msg');
+            const successDetails = document.getElementById('success-details');
+            const resetFormBtn = document.getElementById('reset-form-btn');
+
+            confidentialForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const isAnon = anonymousToggle.checked;
+                const topic = document.getElementById('topic').value;
+                const faculty = document.getElementById('faculty').value;
+
+                successDetails.textContent = isAnon
+                    ? `تم إرسال طلبك بخصوص "${topic}" (${faculty}) في الوضع المجهول (Anonymous) وبسرية تامة. شكراً لثقتك بقطاع الشباب في تيار المستقبل.`
+                    : `تم استلام طلبك بخصوص "${topic}" (${faculty}) بسرية تامة. سيتابع فريقنا المختص طلبك وفق أعلى معايير الخصوصية.`;
+
+                confidentialForm.classList.add('hidden');
+                formSuccessMsg.classList.remove('hidden');
+            });
+
+            resetFormBtn.addEventListener('click', () => {
+                confidentialForm.reset();
+                identityFields.classList.remove('hidden');
+                formSuccessMsg.classList.add('hidden');
+                confidentialForm.classList.remove('hidden');
+            });
+
+            // 4. نافذة إعلان الدعم ومشاركة الرأي (Modal)
+            const supportModal = document.getElementById('support-modal');
+            const openModalBtn = document.getElementById('open-support-modal');
+            const closeModalBtn = document.getElementById('close-support-modal');
+            const modalSupportForm = document.getElementById('modal-support-form');
+            const modalSuccess = document.getElementById('modal-success');
+
+            openModalBtn.addEventListener('click', () => {
+                supportModal.classList.remove('hidden');
+                supportModal.classList.add('flex');
+                modalSupportForm.classList.remove('hidden');
+                modalSuccess.classList.add('hidden');
+                modalSupportForm.reset();
+            });
+
+            const closeModal = () => {
+                supportModal.classList.add('hidden');
+                supportModal.classList.remove('flex');
+            };
+
+            closeModalBtn.addEventListener('click', closeModal);
+            supportModal.addEventListener('click', (e) => {
+                if (e.target === supportModal) closeModal();
+            });
+
+            modalSupportForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                modalSupportForm.classList.add('hidden');
+                modalSuccess.classList.remove('hidden');
+                setTimeout(() => {
+                    closeModal();
+                }, 2800);
+            });
+
+            // 5. زر نسخ جهة الاستعلام الرسمية
+            const copyOfficerBtn = document.getElementById('copy-officer-btn');
+            const copyBtnLabel = document.getElementById('copy-btn-label');
+            const officialText = document.getElementById('official-contact-text').textContent.trim();
+
+            copyOfficerBtn.addEventListener('click', () => {
+                const tempInput = document.createElement('textarea');
+                tempInput.value = officialText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+
+                copyBtnLabel.textContent = 'تم النسخ!';
+                copyOfficerBtn.classList.remove('bg-future-blue');
+                copyOfficerBtn.classList.add('bg-emerald-600');
+
+                setTimeout(() => {
+                    copyBtnLabel.textContent = 'نسخ';
+                    copyOfficerBtn.classList.add('bg-future-blue');
+                    copyOfficerBtn.classList.remove('bg-emerald-600');
+                }, 2200);
+            });
+        });
+    </script>
+</body>
+</html>
