@@ -127,8 +127,8 @@
                 </a>
 
                 <!-- روابط سطح المكتب -->
-                <nav class="hidden xl:flex items-center gap-5 font-bold text-sm text-slate-700">
-                    <a href="#home" data-view-target="main" data-i18n="navHome" class="view-switch-home hover:text-future-blue transition-colors">الرئيسية</a>
+                    <a href="#home" data-view-target="universities" data-i18n="navAllUnis" class="view-switch-unis hover:text-future-blue transition-colors font-extrabold text-future-blue">بوابة الجامعات</a>
+                    <a href="#home" data-view-target="main" data-i18n="navHome" class="view-switch-home hover:text-future-blue transition-colors">الجامعة اللبنانية</a>
                     <a href="#pillars" data-view-target="main" data-i18n="navPillars" class="view-switch-home hover:text-future-blue transition-colors">ركائزنا</a>
                     <a href="#campuses" data-view-target="main" data-i18n="navCampuses" class="view-switch-home hover:text-future-blue transition-colors">الانتشار الجامعي</a>
                     <a href="#voter-guide" data-view-target="main" data-i18n="navVoterGuide" class="view-switch-home hover:text-future-blue transition-colors">دليل الناخب</a>
@@ -163,7 +163,11 @@
 
         <!-- قائمة الموبايل المنسدلة (Drawer) -->
         <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-slate-100 px-4 pt-3 pb-6 space-y-1.5 shadow-xl max-h-[82vh] overflow-y-auto">
-            <a href="#home" data-view-target="main" data-i18n="navHome" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الرئيسية</a>
+            <button type="button" id="mobile-open-unis-btn" class="mobile-link w-full text-start px-4 py-3 rounded-xl font-extrabold bg-future-light text-future-navy border border-blue-200 flex items-center justify-between">
+                <span data-i18n="navAllUnis">بوابة الجامعات (الرئيسية)</span>
+                <i class="fa-solid fa-graduation-cap text-future-blue"></i>
+            </button>
+            <a href="#home" data-view-target="main" data-i18n="navHome" class="mobile-link view-switch-home block px-4 py-3 rounded-xl font-bold text-slate-700 hover:bg-future-light hover:text-future-blue">الجامعة اللبنانية</a>
             <button type="button" id="mobile-open-history-btn" class="mobile-link w-full text-start px-4 py-3 rounded-xl font-extrabold bg-amber-50 text-amber-900 border border-amber-200 flex items-center justify-between">
                 <span data-i18n="navHistory">تاريخنا وإنجازاتنا في الجامعة</span>
                 <i class="fa-solid fa-landmark text-future-gold"></i>
@@ -176,8 +180,298 @@
         </div>
     </header>
 
-    <!-- حاوية الصفحة الرئيسية (Main Landing View) -->
-    <main id="main-landing-view">
+    <!-- الصفحة الرئيسية الجامعة: بوابة الجامعات في لبنان (All Universities Portal View) -->
+    <section id="universities-portal-view" class="min-h-screen bg-slate-50 animate-fade-in">
+        <!-- واجهة الترحيب لبوابة قطاع الشباب - دائرة الجامعات -->
+        <div class="relative overflow-hidden bg-gradient-to-bl from-future-navy via-future-royal to-future-deep text-white pt-12 pb-16 sm:pt-16 sm:pb-24">
+            <div class="absolute inset-0 opacity-15 pointer-events-none">
+                <div class="absolute -top-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 rounded-full bg-future-blue blur-3xl"></div>
+                <div class="absolute bottom-0 right-1/4 w-64 sm:w-80 h-64 sm:h-80 rounded-full bg-future-sky blur-3xl"></div>
+            </div>
+
+            <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6">
+                <div class="inline-flex items-center gap-2 bg-white/10 border border-white/20 backdrop-blur-md px-4 py-2 rounded-full shadow-md">
+                    <span class="w-2.5 h-2.5 rounded-full bg-future-gold animate-pulse"></span>
+                    <span data-i18n="uniPortalBadge" class="text-future-sky text-xs sm:text-sm font-extrabold">
+                        قطاع الشباب في تيار المستقبل – دائرة الجامعات
+                    </span>
+                </div>
+
+                <h1 data-i18n="uniPortalTitle" class="text-3xl sm:text-5xl font-black leading-tight max-w-4xl mx-auto">
+                    بوابة أندية شباب المستقبل في الجامعات اللبنانية والخاصة
+                </h1>
+
+                <p data-i18n="uniPortalSubtitle" class="text-blue-100 text-base sm:text-xl max-w-3xl mx-auto leading-relaxed">
+                    اختر جامعتك للوصول إلى الخدمات الطلابية، الملخصات الأكاديمية، النشاطات، اللوائح الانتخابية، والتواصل السري المباشر مع منسقي النادي في جامعتك.
+                </p>
+
+                <!-- أزرار سريعة في البوابة -->
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <a href="#universities-grid" class="px-6 py-3.5 rounded-2xl bg-future-gold hover:bg-amber-400 text-future-deep font-black text-sm sm:text-base shadow-lg transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-building-columns"></i>
+                        <span data-i18n="uniPortalBrowseBtn">اختر جامعتك الآن</span>
+                    </a>
+                    <button type="button" id="portal-open-history-btn" class="px-6 py-3.5 rounded-2xl bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-sm sm:text-base transition-all flex items-center gap-2 cursor-pointer">
+                        <i class="fa-solid fa-landmark text-future-gold"></i>
+                        <span data-i18n="navHistoryBtn">تاريخنا وإنجازاتنا</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- قسم فئات الجامعات (University Categories) -->
+        <div id="universities-grid" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-10">
+                <div>
+                    <h2 data-i18n="uniGridHeading" class="text-2xl sm:text-3xl font-black text-future-navy">
+                        فئات الجامعات (University Categories)
+                    </h2>
+                    <p data-i18n="uniGridSub" class="text-slate-600 text-sm sm:text-base mt-1">
+                        اضغط على أي جامعة للدخول إلى صفحتها المخصصة والاطلاع على خدماتها وبرامجها.
+                    </p>
+                </div>
+                <!-- تصفية: الكل / جامعة وطنية / جامعات خاصة -->
+                <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+                    <button type="button" data-uni-cat="all" data-i18n="uniCatAll" class="uni-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-future-blue text-white shadow-xs cursor-pointer">الكل</button>
+                    <button type="button" data-uni-cat="public" data-i18n="uniCatPublic" class="uni-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-future-blue cursor-pointer">الجامعة الوطنية</button>
+                    <button type="button" data-uni-cat="private" data-i18n="uniCatPrivate" class="uni-cat-btn shrink-0 px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-future-blue cursor-pointer">الجامعات الخاصة</button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+                <!-- 1. الجامعة اللبنانية (LU) - البوابة الكاملة -->
+                <div data-uni-type="public" id="select-lu-card" class="uni-category-card group bg-gradient-to-br from-white to-future-light/70 rounded-3xl p-6 sm:p-8 border-2 border-future-blue/50 shadow-soft hover:border-future-blue hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between relative overflow-hidden">
+                    <div class="absolute top-4 left-4 rtl:left-4 rtl:right-auto ltr:right-4 ltr:left-auto">
+                        <span data-i18n="uniFeaturedTag" class="px-3 py-1 rounded-full bg-future-gold text-future-deep text-[11px] font-black shadow-xs">
+                            البوابة الكاملة • 6 فروع
+                        </span>
+                    </div>
+                    <div class="space-y-4 pt-2">
+                        <div class="w-14 h-14 rounded-2xl bg-future-blue text-white flex items-center justify-center text-2xl shadow-md group-hover:scale-105 transition-transform">
+                            <i class="fa-solid fa-landmark-dome"></i>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue uppercase tracking-wider">Lebanese University (LU)</span>
+                            <h3 data-i18n="uniLUName" class="text-xl sm:text-2xl font-black text-future-navy mt-1">
+                                الجامعة اللبنانية
+                            </h3>
+                        </div>
+                        <p data-i18n="uniLUDesc" class="text-slate-600 text-sm leading-relaxed">
+                            مجمعات الحدث، الفنار، الشمال، الجنوب، والبقاع — تشمل كافة الركائز، الفروع والكليات، دليل الناخب، والعد التنازلي للانتخابات.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-blue-100 flex items-center justify-between text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180 group-hover:-translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- 2. الجامعة اللبنانية الأميركية (LAU) -->
+                <div data-uni-type="private" data-uni-key="lau" class="uni-category-card open-uni-subpage group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft hover:border-future-blue/50 hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-future-light text-future-royal group-hover:bg-future-royal group-hover:text-white transition-colors flex items-center justify-center font-black text-lg">
+                                LAU
+                            </div>
+                            <span data-i18n="uniCampusesBeirutByblos" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">بيروت • جبيل</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue">Lebanese American University</span>
+                            <h3 data-i18n="uniLAUName" class="text-xl font-black text-future-navy mt-1">
+                                الجامعة اللبنانية الأميركية (LAU)
+                            </h3>
+                        </div>
+                        <p data-i18n="uniLAUDesc" class="text-slate-600 text-sm leading-relaxed">
+                            نادي شباب المستقبل في LAU (بيروت وجبيل) — متابعة قضايا الطلاب، الدعم الأكاديمي، والتمثيل في المجالس الطلابية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-future-navy group-hover:text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
+                    </div>
+                </div>
+
+                <!-- 3. جامعة بيروت العربية (BAU) -->
+                <div data-uni-type="private" data-uni-key="bau" class="uni-category-card open-uni-subpage group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft hover:border-future-blue/50 hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-future-light text-future-royal group-hover:bg-future-royal group-hover:text-white transition-colors flex items-center justify-center font-black text-lg">
+                                BAU
+                            </div>
+                            <span data-i18n="uniCampusesBAU" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">بيروت • الدبية • طرابلس</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue">Beirut Arab University</span>
+                            <h3 data-i18n="uniBAUName" class="text-xl font-black text-future-navy mt-1">
+                                جامعة بيروت العربية (BAU)
+                            </h3>
+                        </div>
+                        <p data-i18n="uniBAUDesc" class="text-slate-600 text-sm leading-relaxed">
+                            نادي شباب المستقبل في BAU — مواكبة الطلاب في فروع بيروت والدبية وطرابلس، وتنظيم الندوات والأنشطة الطلابية.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-future-navy group-hover:text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
+                    </div>
+                </div>
+
+                <!-- 4. جامعة القديس يوسف (USJ) -->
+                <div data-uni-type="private" data-uni-key="usj" class="uni-category-card open-uni-subpage group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft hover:border-future-blue/50 hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-future-light text-future-royal group-hover:bg-future-royal group-hover:text-white transition-colors flex items-center justify-center font-black text-lg">
+                                USJ
+                            </div>
+                            <span data-i18n="uniCampusesUSJ" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">هوفلان • مار روكز • المنصورية</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue">Université Saint-Joseph</span>
+                            <h3 data-i18n="uniUSJName" class="text-xl font-black text-future-navy mt-1">
+                                جامعة القديس يوسف (USJ)
+                            </h3>
+                        </div>
+                        <p data-i18n="uniUSJDesc" class="text-slate-600 text-sm leading-relaxed">
+                            نادي شباب المستقبل في USJ — العمل الطلابي المشترك، الحوار الجامعي، ودعم الطلاب في مختلف الكليات.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-future-navy group-hover:text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
+                    </div>
+                </div>
+
+                <!-- 5. الجامعة الأميركية في بيروت (AUB) -->
+                <div data-uni-type="private" data-uni-key="aub" class="uni-category-card open-uni-subpage group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft hover:border-future-blue/50 hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-future-light text-future-royal group-hover:bg-future-royal group-hover:text-white transition-colors flex items-center justify-center font-black text-lg">
+                                AUB
+                            </div>
+                            <span data-i18n="uniCampusBeirut" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">رأس بيروت</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue">American University of Beirut</span>
+                            <h3 data-i18n="uniAUBName" class="text-xl font-black text-future-navy mt-1">
+                                الجامعة الأميركية في بيروت (AUB)
+                            </h3>
+                        </div>
+                        <p data-i18n="uniAUBDesc" class="text-slate-600 text-sm leading-relaxed">
+                            نادي شباب المستقبل في AUB — تعزيز الحياة الجامعية، المبادرات الشبابية، والتواصل الفاعل مع الجسم الطلابي.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-future-navy group-hover:text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
+                    </div>
+                </div>
+
+                <!-- 6. الجامعة اللبنانية الدولية (LIU) -->
+                <div data-uni-type="private" data-uni-key="liu" class="uni-category-card open-uni-subpage group bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft hover:border-future-blue/50 hover:-translate-y-1.5 transition-all cursor-pointer flex flex-col justify-between">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-14 h-14 rounded-2xl bg-future-light text-future-royal group-hover:bg-future-royal group-hover:text-white transition-colors flex items-center justify-center font-black text-lg">
+                                LIU
+                            </div>
+                            <span data-i18n="uniCampusesAll" class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 text-xs font-bold">كافة الفروع والمناطق</span>
+                        </div>
+                        <div>
+                            <span class="text-xs font-extrabold text-future-blue">Lebanese International University</span>
+                            <h3 data-i18n="uniLIUName" class="text-xl font-black text-future-navy mt-1">
+                                الجامعة اللبنانية الدولية (LIU)
+                            </h3>
+                        </div>
+                        <p data-i18n="uniLIUDesc" class="text-slate-600 text-sm leading-relaxed">
+                            نادي شباب المستقبل في LIU — خدمة الطلاب في بيروت والبقاع والجنوب والشمال وجبل لبنان وتأمين الدعم الأكاديمي.
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-slate-100 flex items-center justify-between text-future-navy group-hover:text-future-blue font-extrabold text-sm">
+                        <span data-i18n="enterUniBtn">الدخول إلى بوابة الجامعة</span>
+                        <i class="fa-solid fa-arrow-left rtl:rotate-0 ltr:rotate-180"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- صفحة الجامعة المختارة (LAU / BAU / USJ / AUB / LIU Dedicated Subpage View) -->
+    <section id="private-uni-page-view" class="hidden py-10 sm:py-16 bg-slate-50 min-h-screen animate-fade-in">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            <!-- شريط العودة إلى بوابة الجامعات -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-white p-4 sm:p-5 rounded-2xl border border-slate-200/90 shadow-xs">
+                <button type="button" class="back-to-universities-btn inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl bg-future-navy hover:bg-future-blue text-white font-extrabold text-xs sm:text-sm transition-all cursor-pointer shadow-sm">
+                    <i class="fa-solid fa-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
+                    <span data-i18n="backToUnisBtn">العودة إلى بوابة الجامعات</span>
+                </button>
+                <span id="sub-uni-breadcrumb" class="text-xs sm:text-sm font-extrabold text-future-blue"></span>
+            </div>
+
+            <!-- بطاقة تعريف الجامعة -->
+            <div class="bg-gradient-to-l from-future-navy via-future-royal to-future-blue text-white rounded-3xl p-6 sm:p-10 shadow-xl space-y-4">
+                <div class="inline-flex items-center gap-2 bg-white/15 px-3.5 py-1 rounded-full text-xs font-extrabold text-future-gold">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    <span id="sub-uni-code"></span>
+                </div>
+                <h2 id="sub-uni-title" class="text-2xl sm:text-4xl font-black leading-snug"></h2>
+                <p id="sub-uni-desc" class="text-blue-100 text-sm sm:text-lg leading-relaxed max-w-3xl"></p>
+                <div class="pt-2 flex flex-wrap gap-3">
+                    <span id="sub-uni-campuses" class="px-4 py-2 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm font-bold"></span>
+                    <span id="sub-uni-coord" class="px-4 py-2 rounded-xl bg-future-gold/20 border border-future-gold/30 text-future-gold text-xs sm:text-sm font-extrabold"></span>
+                </div>
+            </div>
+
+            <!-- خدمات النادي في هذه الجامعة -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-future-light text-future-blue flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <h3 data-i18n="p1Title" class="font-extrabold text-future-navy text-lg">1. الخصوصية والأمان الكامل</h3>
+                    <p id="sub-uni-service1" class="text-slate-600 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-future-light text-future-blue flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-book-open-reader"></i>
+                    </div>
+                    <h3 data-i18n="p2Title" class="font-extrabold text-future-navy text-lg">2. الدعم الأكاديمي والملخصات</h3>
+                    <p id="sub-uni-service2" class="text-slate-600 text-sm leading-relaxed"></p>
+                </div>
+                <div class="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-soft space-y-2.5">
+                    <div class="w-11 h-11 rounded-2xl bg-future-light text-future-blue flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                    <h3 data-i18n="subUniCouncilTitle" class="font-extrabold text-future-navy text-lg">3. العمل الطلابي والمجالس</h3>
+                    <p id="sub-uni-service3" class="text-slate-600 text-sm leading-relaxed"></p>
+                </div>
+            </div>
+
+            <!-- دعوة للتواصل السري مع منسق الجامعة -->
+            <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200/90 shadow-soft flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h3 id="sub-uni-cta-title" class="text-lg sm:text-xl font-black text-future-navy"></h3>
+                    <p data-i18n="subUniCtaSub" class="text-slate-600 text-xs sm:text-sm mt-1">يمكنك إرسال استفسارك أو طلب الانضمام للنادي بسرية تامة.</p>
+                </div>
+                <button type="button" id="sub-uni-contact-btn" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-future-blue hover:bg-future-royal text-white font-extrabold text-sm transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm">
+                    <i class="fa-solid fa-paper-plane"></i>
+                    <span data-i18n="subUniContactBtn">تواصل مع نادي جامعتك بسرية</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- حاوية صفحة الجامعة اللبنانية التفصيلية (Lebanese University Main View) -->
+    <main id="main-landing-view" class="hidden">
+
+    <!-- شريط تنقل سريع للعودة إلى بوابة كل الجامعات -->
+    <div class="bg-future-deep border-b border-white/10 text-white py-2.5 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+            <button type="button" class="back-to-universities-btn inline-flex items-center gap-2 text-future-sky hover:text-white font-extrabold transition-colors cursor-pointer">
+                <i class="fa-solid fa-arrow-right rtl:rotate-0 ltr:rotate-180"></i>
+                <span data-i18n="backToUnisBtn">العودة إلى بوابة كل الجامعات (LAU • BAU • USJ • LU)</span>
+            </button>
+            <span data-i18n="luActiveIndicator" class="text-blue-200 font-bold">أنت تتصفح الآن: بوابة الجامعة اللبنانية</span>
+        </div>
+    </div>
 
     <!-- 2. القسم الترحيبي (Hero Section) -->
     <section id="home" class="relative overflow-hidden bg-gradient-to-bl from-future-navy via-future-royal to-future-deep text-white pt-10 pb-16 sm:pt-16 sm:pb-24 lg:pt-20 lg:pb-28">
@@ -1355,13 +1649,47 @@
             const translations = {
                 ar: {
                     brandTitle: "قطاع الشباب في تيار المستقبل",
-                    brandSub: "الجامعة اللبنانية",
-                    navHome: "الرئيسية",
+                    brandSub: "دائرة الجامعات",
+                    navAllUnis: "بوابة الجامعات",
+                    navHome: "الجامعة اللبنانية",
                     navPillars: "ركائزنا",
                     navHistory: "تاريخنا وإنجازاتنا",
                     navHistoryBtn: "تاريخنا وإنجازاتنا",
                     heroHistoryPill: "تاريخ تيار المستقبل وإنجازاته في الجامعة",
-                    backToHomeBtn: "العودة إلى الصفحة الرئيسية",
+                    backToHomeBtn: "العودة إلى الجامعة اللبنانية",
+                    backToUnisBtn: "العودة إلى بوابة الجامعات",
+                    luActiveIndicator: "أنت تتصفح الآن: بوابة الجامعة اللبنانية",
+                    uniPortalBadge: "قطاع الشباب في تيار المستقبل – دائرة الجامعات",
+                    uniPortalTitle: "بوابة أندية شباب المستقبل في الجامعات اللبنانية والخاصة",
+                    uniPortalSubtitle: "اختر جامعتك للوصول إلى الخدمات الطلابية، الملخصات الأكاديمية، النشاطات، اللوائح الانتخابية، والتواصل السري المباشر مع منسقي النادي في جامعتك.",
+                    uniPortalBrowseBtn: "اختر جامعتك الآن",
+                    uniGridHeading: "فئات الجامعات (University Categories)",
+                    uniGridSub: "اضغط على أي جامعة للدخول إلى صفحتها المخصصة والاطلاع على خدماتها وبرامجها.",
+                    uniCatAll: "الكل",
+                    uniCatPublic: "الجامعة الوطنية",
+                    uniCatPrivate: "الجامعات الخاصة",
+                    uniFeaturedTag: "البوابة الكاملة • 6 فروع",
+                    uniLUName: "الجامعة اللبنانية",
+                    uniLUDesc: "مجمعات الحدث، الفنار، الشمال، الجنوب، والبقاع — تشمل كافة الركائز، الفروع والكليات، دليل الناخب، والعد التنازلي للانتخابات.",
+                    uniLAUName: "الجامعة اللبنانية الأميركية (LAU)",
+                    uniLAUDesc: "نادي شباب المستقبل في LAU (بيروت وجبيل) — متابعة قضايا الطلاب، الدعم الأكاديمي، والتمثيل في المجالس الطلابية.",
+                    uniBAUName: "جامعة بيروت العربية (BAU)",
+                    uniBAUDesc: "نادي شباب المستقبل في BAU — مواكبة الطلاب في فروع بيروت والدبية وطرابلس، وتنظيم الندوات والأنشطة الطلابية.",
+                    uniUSJName: "جامعة القديس يوسف (USJ)",
+                    uniUSJDesc: "نادي شباب المستقبل في USJ — العمل الطلابي المشترك، الحوار الجامعي، ودعم الطلاب في مختلف الكليات.",
+                    uniAUBName: "الجامعة الأميركية في بيروت (AUB)",
+                    uniAUBDesc: "نادي شباب المستقبل في AUB — تعزيز الحياة الجامعية، المبادرات الشبابية، والتواصل الفاعل مع الجسم الطلابي.",
+                    uniLIUName: "الجامعة اللبنانية الدولية (LIU)",
+                    uniLIUDesc: "نادي شباب المستقبل في LIU — خدمة الطلاب في بيروت والبقاع والجنوب والشمال وجبل لبنان وتأمين الدعم الأكاديمي.",
+                    uniCampusesBeirutByblos: "بيروت • جبيل",
+                    uniCampusesBAU: "بيروت • الدبية • طرابلس",
+                    uniCampusesUSJ: "هوفلان • مار روكز • المنصورية",
+                    uniCampusBeirut: "رأس بيروت",
+                    uniCampusesAll: "كافة الفروع والمناطق",
+                    enterUniBtn: "الدخول إلى بوابة الجامعة",
+                    subUniCouncilTitle: "3. العمل الطلابي والمجالس",
+                    subUniCtaSub: "يمكنك إرسال استفسارك أو طلب الانضمام للنادي بسرية تامة.",
+                    subUniContactBtn: "تواصل مع نادي جامعتك بسرية",
                     histPageCrumb: "قطاع الشباب في تيار المستقبل • الأرشيف التاريخي والإنجازات",
                     navCampuses: "الانتشار الجامعي",
                     navVoterGuide: "دليل الناخب",
@@ -1521,13 +1849,47 @@
                 },
                 en: {
                     brandTitle: "Future Movement Youth Sector",
-                    brandSub: "Lebanese University",
-                    navHome: "Home",
+                    brandSub: "Universities Sector",
+                    navAllUnis: "Universities Portal",
+                    navHome: "Lebanese University",
                     navPillars: "Our Pillars",
                     navHistory: "History & Achievements",
                     navHistoryBtn: "History & Achievements",
                     heroHistoryPill: "Future Movement History & University Achievements",
-                    backToHomeBtn: "Back to Home",
+                    backToHomeBtn: "Back to Lebanese University",
+                    backToUnisBtn: "Back to All Universities Portal",
+                    luActiveIndicator: "Currently Viewing: Lebanese University Portal",
+                    uniPortalBadge: "Future Movement Youth Sector – Universities Department",
+                    uniPortalTitle: "Future Youth Clubs Portal Across Public & Private Universities",
+                    uniPortalSubtitle: "Select your university to access student services, academic summaries, activities, electoral lists, and confidential support from your campus coordinators.",
+                    uniPortalBrowseBtn: "Choose Your University",
+                    uniGridHeading: "University Categories",
+                    uniGridSub: "Click on any university to open its dedicated portal and explore its programs and services.",
+                    uniCatAll: "All",
+                    uniCatPublic: "National University",
+                    uniCatPrivate: "Private Universities",
+                    uniFeaturedTag: "Full Portal • 6 Campuses",
+                    uniLUName: "Lebanese University (LU)",
+                    uniLUDesc: "Hadath, Fanar, North, South, and Beqaa campuses — includes all pillars, faculties, voter guide, and election countdown.",
+                    uniLAUName: "Lebanese American University (LAU)",
+                    uniLAUDesc: "Future Youth Club at LAU (Beirut & Byblos) — student advocacy, academic support, and student council representation.",
+                    uniBAUName: "Beirut Arab University (BAU)",
+                    uniBAUDesc: "Future Youth Club at BAU — supporting students across Beirut, Debbieh, and Tripoli campuses with seminars and activities.",
+                    uniUSJName: "Saint Joseph University (USJ)",
+                    uniUSJDesc: "Future Youth Club at USJ — collaborative student work, campus dialogue, and student support across faculties.",
+                    uniAUBName: "American University of Beirut (AUB)",
+                    uniAUBDesc: "Future Youth Club at AUB — enriching campus life, youth initiatives, and active student body engagement.",
+                    uniLIUName: "Lebanese International University (LIU)",
+                    uniLIUDesc: "Future Youth Club at LIU — serving students across Beirut, Beqaa, South, North, and Mount Lebanon campuses.",
+                    uniCampusesBeirutByblos: "Beirut • Byblos",
+                    uniCampusesBAU: "Beirut • Debbieh • Tripoli",
+                    uniCampusesUSJ: "Huvelin • Mar Roukos • Mansourieh",
+                    uniCampusBeirut: "Ras Beirut",
+                    uniCampusesAll: "All Regional Campuses",
+                    enterUniBtn: "Enter University Portal",
+                    subUniCouncilTitle: "3. Student Council & Campus Work",
+                    subUniCtaSub: "Submit your inquiry or request to join the club with complete confidentiality.",
+                    subUniContactBtn: "Contact Your University Club Confidentially",
                     histPageCrumb: "Future Movement Youth Sector • Historical Archive & Achievements",
                     navCampuses: "Campuses & Lists",
                     navVoterGuide: "Voter Guide",
@@ -1675,19 +2037,19 @@
                     phMsg: "Write any suggestion, academic issue, or how you would like to help in the campaign...",
                     submitBtn: "Submit Data",
                     footerTitle: "Future Movement Youth Sector",
-                    footerSub: "Lebanese University Sector",
-                    footerDesc: "A digital student platform committed to full privacy standards, supporting Lebanese University students academically and union-wise across all campuses.",
-                    footerInquiryBadge: "For Official Inquiries & Follow-Up",
+                    footerSub: "Universities Sector",
+                    footerDesc: "A digital student platform committed to full privacy standards, supporting Lebanese university students academically and union-wise across all campuses.",
+                    footerInquiryBadge: "For Official Inquiries & Follow-up",
                     copyBtn: "Copy",
                     msgBtn: "Message",
-                    copyright: "© 2026 Future Movement Youth Sector – Lebanese University. All Rights Reserved.",
-                    modalProgramHeading: "Key Electoral & Service Program Highlights:",
+                    copyright: "© 2026 Future Movement Youth Sector – Universities Portal. All rights reserved.",
+                    modalProgramHeading: "Key Electoral & Service Program Points for the Faculty:",
                     modalJoinBtn: "Join Faculty Team or Send a Suggestion",
                     closeBtn: "Close"
                 }
             };
 
-            // بيانات البرامج التفصيلية لكل كلية من الكليات الـ 6
+            // بيانات برامج الكليات الست في الجامعة اللبنانية
             const facultyPrograms = [
                 {
                     campusAr: "مجمع الحدث الجامعي",
@@ -1697,15 +2059,15 @@
                     listAr: "لائحة الوحدة والحوار (مرشح: طارق منصور)",
                     listEn: "Unity & Dialogue List (Candidate: Tarek Mansour)",
                     pointsAr: [
-                        "تحديث تجهيزات ومعدات المختبرات العلمية للكيمياء والفيزياء والبيولوجيا.",
-                        "تأمين خطوط نقل جامعي مجاني ومنتظم لطلاب المناطق إلى مجمع الحدث.",
-                        "تحديث بنك الملخصات والدورات السابقة لكافة سنوات الإجازة والماستر.",
+                        "تحديث تجهيزات المختبرات العلمية وتأمين المواد المخبرية اللازمة.",
+                        "تنظيم خطوط نقل جامعي مجانية من مختلف المناطق إلى مجمع الحدث.",
+                        "توفير بنك ملخصات ونماذج امتحانات شاملة لجميع السنوات والاختصاصات.",
                         "تنظيم دورات تقوية مجانية قبل الامتحانات الجزئية والنهائية."
                     ],
                     pointsEn: [
-                        "Modernizing scientific laboratory equipment for Chemistry, Physics, and Biology.",
-                        "Securing free, regular university shuttle buses to Hadath Campus.",
-                        "Updating the digital bank of summaries and past exams for Bachelor's and Master's.",
+                        "Upgrading scientific laboratory equipment and securing essential lab supplies.",
+                        "Organizing free university bus routes from various regions to Hadath campus.",
+                        "Providing a comprehensive bank of summaries and past exams for all years.",
                         "Organizing free review sessions ahead of midterms and final exams."
                     ]
                 },
@@ -1717,16 +2079,16 @@
                     listAr: "لائحة الشباب والقرار (مرشحة: سارة الخطيب)",
                     listEn: "Youth & Decision List (Candidate: Sara El Khatib)",
                     pointsAr: [
-                        "دعم الأنشطة البحثية وتنظيم محاكمات صورية وندوات قانونية متخصصة.",
-                        "تسهيل الحصول على المنح وبرامج التدريب القانوني في مكاتب المحاماة والمؤسسات.",
-                        "رقمنة المراجع القانونية وتوفير ملخصات دقيقة للمواد الأساسية.",
-                        "متابعة شؤون الطلاب الإدارية وتسريع إصدار الإفادات والوثائق الرسمية."
+                        "دعم الأنشطة البحثية والمحاكمات الصورية وتطوير المكتبة القانونية.",
+                        "تأمين برامج تدريب عملي في مكاتب المحاماة والمؤسسات العامة.",
+                        "متابعة ملفات المنح الدراسية وتسهيل المعاملات الإدارية للطلاب.",
+                        "إقامة ندوات حوارية مع شخصيات قانونية ودبلوماسية بارزة."
                     ],
                     pointsEn: [
-                        "Supporting legal research, moot courts, and specialized political science seminars.",
-                        "Facilitating scholarships and legal internships at law firms and institutions.",
-                        "Digitizing legal references and providing accurate summaries for core subjects.",
-                        "Following up on administrative affairs to speed up official transcripts."
+                        "Supporting legal research, moot courts, and upgrading the law library.",
+                        "Securing practical internship programs in law firms and public institutions.",
+                        "Following up on scholarship files and streamlining administrative procedures.",
+                        "Hosting dialogue seminars with prominent legal and diplomatic figures."
                     ]
                 },
                 {
@@ -1737,16 +2099,16 @@
                     listAr: "لائحة الشراكة الطلابية (مرشح: جاد خوري)",
                     listEn: "Student Partnership List (Candidate: Jad Khoury)",
                     pointsAr: [
-                        "تحسين البنية التحتية الرقمية وتقوية شبكة الإنترنت داخل قاعات المطالعة.",
-                        "تطوير المكتبة الجامعية وتزويدها بأحدث المراجع العلمية والأكاديمية.",
-                        "تعزيز الشراكة والتواصل المباشر بين ممثلي الطلاب وإدارة الفرع.",
-                        "تنظيم ورش عمل تقنية وعلمية بالتعاون مع مراكز الأبحاث."
+                        "تحسين البنية التحتية الرقمية وتأمين خدمة الإنترنت في قاعات المطالعة.",
+                        "تطوير المكتبة الجامعية وتزويدها بأحدث المراجع العلمية.",
+                        "تنظيم معارض علمية ومسابقات ابتكار لطلاب الكلية.",
+                        "تأمين مواكبة أكاديمية مستمرة لطلاب السنة الأولى."
                     ],
                     pointsEn: [
-                        "Upgrading digital infrastructure and campus Wi-Fi inside study halls.",
-                        "Developing the university library with up-to-date scientific references.",
-                        "Strengthening direct communication between student reps and branch administration.",
-                        "Organizing technical and scientific workshops in partnership with research centers."
+                        "Improving digital infrastructure and providing Wi-Fi in study halls.",
+                        "Upgrading the university library with up-to-date scientific references.",
+                        "Organizing science fairs and innovation competitions for faculty students.",
+                        "Providing continuous academic mentorship for first-year students."
                     ]
                 },
                 {
@@ -1757,16 +2119,16 @@
                     listAr: "لائحة مهندسو المستقبل (مرشح: عمر الميقاتي)",
                     listEn: "Future Engineers List (Candidate: Omar Mikati)",
                     pointsAr: [
-                        "ربط مشاريع التخرج بالشركات الهندسية والمكاتب الاستشارية الرائدة.",
-                        "تأمين برامج التدريب الصيفي والمهني (Internships) لطلاب السنوات المتقدمة.",
-                        "تحديث برامج المحاكاة الهندسية وتجهيز مختبرات الحاسوب والمشاغل.",
-                        "إقامة معرض سنوي لمشاريع التخرج بحضور أرباب العمل والمؤسسات."
+                        "ربط مشاريع التخرج بالشركات الهندسية والصناعية في لبنان والخارج.",
+                        "تأمين برامج تدريب هندسي (Internships) معتمدة للطلاب.",
+                        "تحديث برمجيات التصميم الهندسي وتجهيز مختبرات الحاسوب.",
+                        "تنظيم ورش عمل تقنية متخصصة في الطاقة المتجددة والذكاء الاصطناعي."
                     ],
                     pointsEn: [
-                        "Connecting graduation projects with leading engineering firms and consultancies.",
-                        "Securing summer and professional internships for senior engineering students.",
-                        "Updating engineering simulation software and equipping computer labs.",
-                        "Hosting an annual graduation project exhibition attended by employers."
+                        "Connecting graduation projects with engineering and industrial firms.",
+                        "Securing accredited engineering internship programs for students.",
+                        "Updating engineering design software and upgrading computer labs.",
+                        "Hosting technical workshops on renewable energy and artificial intelligence."
                     ]
                 },
                 {
@@ -1777,16 +2139,16 @@
                     listAr: "لائحة التميّز والابتكار (مرشحة: ليال الحريري)",
                     listEn: "Excellence & Innovation List (Candidate: Layal Hariri)",
                     pointsAr: [
-                        "تجهيز المشاغل التقنية ومختبرات الشبكات والمعلوماتية بأحدث المعدات.",
-                        "تعزيز فرص التوظيف للخريجين عبر التشبيك المباشر مع الشركات التقنية.",
-                        "تنظيم هاكاثون سنوي ومسابقات للابتكار التكنولوجي بين طلاب المعهد.",
-                        "توفير الإرشاد المهني وورش إعداد السيرة الذاتية والمقابلات."
+                        "تجهيز المشاغل التقنية والمختبرات التطبيقية بأحدث المعدات.",
+                        "تعزيز فرص التوظيف للخريجين عبر التشبيك مع المؤسسات الاقتصادية.",
+                        "تنظيم دورات تدريبية في ريادة الأعمال والمهارات الرقمية.",
+                        "متابعة شؤون الطلاب الإدارية والأكاديمية بشكل يومي."
                     ],
                     pointsEn: [
-                        "Equipping technical workshops, networking, and IT labs with modern hardware.",
-                        "Enhancing graduate employability through direct networking with tech companies.",
-                        "Organizing an annual hackathon and tech innovation competitions.",
-                        "Providing career guidance, CV workshops, and interview preparation."
+                        "Equipping technical workshops and applied labs with modern tools.",
+                        "Enhancing graduate employment opportunities via industry networking.",
+                        "Organizing training courses in entrepreneurship and digital skills.",
+                        "Following up on students' administrative and academic affairs daily."
                     ]
                 },
                 {
@@ -1797,77 +2159,140 @@
                     listAr: "لائحة مبادرة الشباب (مرشح: بلال عراجي)",
                     listEn: "Youth Initiative List (Candidate: Bilal Araji)",
                     pointsAr: [
-                        "إطلاق حاضنة أعمال لدعم المشاريع الصغيرة والريادية لطلاب البقاع.",
-                        "تأمين فرص تدريب مصرفي ومحاسبي لطلاب السنوات النهائية في مؤسسات البقاع.",
-                        "توفير بنك ملخصات ودورات تقوية في المحاسبة والاقتصاد والإدارة.",
-                        "تنظيم ندوات اقتصادية وورش عمل حول ريادة الأعمال والتسويق الرقمي."
+                        "إطلاق حاضنة أعمال لدعم المشاريع الصغيرة والناشئة لطلاب البقاع.",
+                        "تنظيم دورات تدريبية في المحاسبة، التسويق الرقمي، وإدارة المشاريع.",
+                        "تأمين ملخصات شاملة ونماذج امتحانات لجميع فروع الاختصاص.",
+                        "تفعيل الأنشطة الرياضية والثقافية الجامعة لطلاب الفرع."
                     ],
                     pointsEn: [
-                        "Launching a business incubator to support small startups for Beqaa students.",
-                        "Securing banking and accounting internships for senior students in Beqaa institutions.",
-                        "Providing a summary bank and tutoring sessions in accounting, economics, and management.",
-                        "Organizing economic seminars and workshops on entrepreneurship and digital marketing."
+                        "Launching a business incubator to support startups by Beqaa students.",
+                        "Organizing training courses in accounting, digital marketing, and project management.",
+                        "Providing comprehensive summaries and past exams across all majors.",
+                        "Activating inclusive sports and cultural activities for branch students."
                     ]
                 }
             ];
 
-            // 1. نظام الترجمة الفورية (عربي / EN) وتبديل اتجاه الصفحة
-            const langToggleBtn = document.getElementById('lang-toggle-btn');
-            const langBtnText = document.getElementById('lang-btn-text');
-
-            function applyLanguage(lang) {
-                currentLang = lang;
-                const isAr = lang === 'ar';
-                document.documentElement.lang = isAr ? 'ar' : 'en';
-                document.documentElement.dir = isAr ? 'rtl' : 'ltr';
-                langBtnText.textContent = isAr ? 'EN' : 'عربي';
-
-                const dict = translations[lang];
-                document.querySelectorAll('[data-i18n]').forEach(el => {
-                    const key = el.getAttribute('data-i18n');
-                    if (dict[key]) {
-                        el.textContent = dict[key];
-                    }
-                });
-
-                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-                    const key = el.getAttribute('data-i18n-placeholder');
-                    if (dict[key]) {
-                        el.setAttribute('placeholder', dict[key]);
-                    }
-                });
-
-                const officialContactEl = document.getElementById('official-contact-text');
-                if (officialContactEl) {
-                    officialContactEl.textContent = isAr
-                        ? 'للاستعلام يرجى مراجعة: AI Officer in Future Youth – Lebanese University Sector'
-                        : 'For inquiries, please contact: AI Officer in Future Youth – Lebanese University Sector';
+            // بيانات صفحات الجامعات الخاصة (LAU, BAU, USJ, AUB, LIU)
+            const privateUniversitiesData = {
+                lau: {
+                    code: "LAU • Lebanese American University",
+                    titleAr: "نادي شباب المستقبل في الجامعة اللبنانية الأميركية (LAU)",
+                    titleEn: "Future Youth Club at Lebanese American University (LAU)",
+                    descAr: "مسرورون بالعمل مع طلاب LAU في حرمي بيروت وجبيل لمعالجة القضايا الطلابية، تنظيم النشاطات الثقافية والرياضية، ومواكبة الانتخابات الطلابية وفق معايير الخصوصية الكاملة.",
+                    descEn: "Pleased to work with LAU students across Beirut and Byblos campuses to address student matters, organize cultural & sports events, and support student council elections with full privacy.",
+                    campusesAr: "الفروع: حرم بيروت • حرم جبيل",
+                    campusesEn: "Campuses: Beirut Campus • Byblos Campus",
+                    coordAr: "منسقية نادي شباب المستقبل – LAU",
+                    coordEn: "Future Youth Club Coordination – LAU",
+                    s1Ar: "استقبال استفسارات ومقترحات طلاب LAU ومعالجتها بسرية تامة دون كشف الهوية.",
+                    s1En: "Handling LAU student inquiries and suggestions with strict confidentiality.",
+                    s2Ar: "مجموعات دعم دراسي، تبادل ملخصات، وورش عمل لتطوير المهارات المهنية.",
+                    s2En: "Study support groups, notes sharing, and career development workshops.",
+                    s3Ar: "تمثيل صوت الطلاب في المجالس الطلابية والدفاع عن حقوقهم الأكاديمية.",
+                    s3En: "Representing student voices in student councils and defending academic rights."
+                },
+                bau: {
+                    code: "BAU • Beirut Arab University",
+                    titleAr: "نادي شباب المستقبل في جامعة بيروت العربية (BAU)",
+                    titleEn: "Future Youth Club at Beirut Arab University (BAU)",
+                    descAr: "نواكب طلاب جامعة بيروت العربية في فروع بيروت، الدبية، وطرابلس عبر خدمات أكاديمية، ندوات حوارية، ومبادرات طلابية تحترم الخصوصية الكاملة.",
+                    descEn: "Supporting Beirut Arab University students across Beirut, Debbieh, and Tripoli campuses through academic services, dialogue seminars, and privacy-first student initiatives.",
+                    campusesAr: "الفروع: بيروت • الدبية • طرابلس",
+                    campusesEn: "Campuses: Beirut • Debbieh • Tripoli",
+                    coordAr: "منسقية نادي شباب المستقبل – BAU",
+                    coordEn: "Future Youth Club Coordination – BAU",
+                    s1Ar: "قناة تواصل آمنة وسرية لطرح أي عقبة إدارية أو أكاديمية في الكليات.",
+                    s1En: "Secure and confidential channel to raise any administrative or academic issue.",
+                    s2Ar: "توفير ملخصات ومراجع دراسية وتنظيم دورات تقوية قبل الامتحانات.",
+                    s2En: "Providing study summaries, references, and pre-exam review sessions.",
+                    s3Ar: "تنظيم أنشطة شبابية ورياضية ومعارض توظيف لربط الخريجين بسوق العمل.",
+                    s3En: "Organizing youth & sports events and career fairs linking grads with employers."
+                },
+                usj: {
+                    code: "USJ • Université Saint-Joseph",
+                    titleAr: "نادي شباب المستقبل في جامعة القديس يوسف (USJ)",
+                    titleEn: "Future Youth Club at Saint Joseph University (USJ)",
+                    descAr: "حضور طلابي فاعل في مختلف مجمعات USJ لتعزيز الحوار، دعم المبادرات الطلابية، ومواكبة الاستحقاقات الديمقراطية في الكليات.",
+                    descEn: "Active student presence across USJ campuses promoting dialogue, supporting student initiatives, and engaging in faculty democratic elections.",
+                    campusesAr: "المجمعات: هوفلان • مار روكز • المنصورية • العلوم الطبية",
+                    campusesEn: "Campuses: Huvelin • Mar Roukos • Mansourieh • Medical Sciences",
+                    coordAr: "منسقية نادي شباب المستقبل – USJ",
+                    coordEn: "Future Youth Club Coordination – USJ",
+                    s1Ar: "حماية خصوصية الطلاب وتسهيل التواصل المباشر مع مندوبي الكليات.",
+                    s1En: "Protecting student privacy and facilitating direct contact with faculty delegates.",
+                    s2Ar: "دعم الأنشطة البحثية والثقافية وتبادل الخبرات بين الطلاب.",
+                    s2En: "Supporting research, cultural activities, and peer knowledge sharing.",
+                    s3Ar: "المشاركة الفاعلة في انتخابات الهيئات الطلابية والدفاع عن مصالح الطلاب.",
+                    s3En: "Active participation in student body elections and defending student interests."
+                },
+                aub: {
+                    code: "AUB • American University of Beirut",
+                    titleAr: "نادي شباب المستقبل في الجامعة الأميركية في بيروت (AUB)",
+                    titleEn: "Future Youth Club at American University of Beirut (AUB)",
+                    descAr: "نعمل مع طلاب AUB في رأس بيروت لتعزيز النشاط الثقافي والاجتماعي، دعم المبادرات الشبابية، وتوفير مساحة تواصل آمنة وشفافة.",
+                    descEn: "Working with AUB students in Ras Beirut to enrich cultural and social life, support youth initiatives, and provide a safe, transparent communication space.",
+                    campusesAr: "الحرم: رأس بيروت",
+                    campusesEn: "Campus: Ras Beirut",
+                    coordAr: "منسقية نادي شباب المستقبل – AUB",
+                    coordEn: "Future Youth Club Coordination – AUB",
+                    s1Ar: "سرية تامة في معالجة المقترحات والاستفسارات الطلابية.",
+                    s1En: "Strict confidentiality in handling student suggestions and inquiries.",
+                    s2Ar: "تنظيم ندوات فكرية وورش عمل قيادية بالتعاون مع الأندية الطلابية.",
+                    s2En: "Hosting intellectual seminars and leadership workshops with student clubs.",
+                    s3Ar: "مواكبة انتخابات USFC والهيئات التمثيلية بما يخدم مصلحة الطلاب.",
+                    s3En: "Supporting USFC and representative elections in the best interest of students."
+                },
+                liu: {
+                    code: "LIU • Lebanese International University",
+                    titleAr: "نادي شباب المستقبل في الجامعة اللبنانية الدولية (LIU)",
+                    titleEn: "Future Youth Club at Lebanese International University (LIU)",
+                    descAr: "انتشار واسع في كافة فروع LIU لخدمة الطلاب أكاديمياً واجتماعياً، وتأمين الملخصات والأنشطة المتنوعة وفق أعلى معايير الخصوصية.",
+                    descEn: "Wide presence across all LIU branches serving students academically and socially, providing summaries and diverse activities under top privacy standards.",
+                    campusesAr: "الفروع: بيروت • البقاع • صيدا • النبطية • طرابلس • جبل لبنان",
+                    campusesEn: "Campuses: Beirut • Beqaa • Saida • Nabatieh • Tripoli • Mount Lebanon",
+                    coordAr: "منسقية نادي شباب المستقبل – LIU",
+                    coordEn: "Future Youth Club Coordination – LIU",
+                    s1Ar: "استقبال شكاوى واستفسارات الطلاب بسرية مطلقة ومتابعتها فوراً.",
+                    s1En: "Receiving student complaints and inquiries with absolute privacy and prompt follow-up.",
+                    s2Ar: "بنك ملخصات شاملة ونماذج امتحانات لمختلف الاختصاصات والفروع.",
+                    s2En: "Comprehensive summary bank and past exams across majors and branches.",
+                    s3Ar: "تنظيم دورات تدريبية وأنشطة رياضية وثقافية جامعة في المناطق.",
+                    s3En: "Organizing training courses, sports, and cultural activities across regions."
                 }
-            }
+            };
 
-            if (langToggleBtn) {
-                langToggleBtn.addEventListener('click', () => {
-                    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
-                });
-            }
-
-            // 2. قائمة الموبايل (Mobile Drawer) والتبديل بين الصفحة الرئيسية وصفحة التاريخ
+            // 2. قائمة الموبايل والتنقل بين: بوابة كل الجامعات / الجامعة اللبنانية / الجامعات الخاصة / صفحة التاريخ
             const mobileMenuBtn = document.getElementById('mobile-menu-btn');
             const mobileMenu = document.getElementById('mobile-menu');
+            const universitiesPortalView = document.getElementById('universities-portal-view');
+            const privateUniPageView = document.getElementById('private-uni-page-view');
             const mainLandingView = document.getElementById('main-landing-view');
             const historyPageView = document.getElementById('history-page-view');
 
-            function showHistoryPage() {
+            function hideAllViews() {
+                universitiesPortalView.classList.add('hidden');
+                privateUniPageView.classList.add('hidden');
                 mainLandingView.classList.add('hidden');
-                historyPageView.classList.remove('hidden');
+                historyPageView.classList.add('hidden');
                 mobileMenu.classList.add('hidden');
+            }
+
+            function showUniversitiesPortal() {
+                hideAllViews();
+                universitiesPortalView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            function showHistoryPage() {
+                hideAllViews();
+                historyPageView.classList.remove('hidden');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
             }
 
             function showMainPage(targetHash) {
-                historyPageView.classList.add('hidden');
+                hideAllViews();
                 mainLandingView.classList.remove('hidden');
-                mobileMenu.classList.add('hidden');
                 if (targetHash && targetHash.startsWith('#')) {
                     const el = document.querySelector(targetHash);
                     if (el) {
@@ -1880,7 +2305,90 @@
                 }
             }
 
-            ['open-history-nav-btn', 'hero-open-history-btn', 'mobile-open-history-btn', 'footer-open-history-btn'].forEach(id => {
+            function showPrivateUniPage(uniKey) {
+                const data = privateUniversitiesData[uniKey];
+                if (!data) return;
+                const isAr = currentLang === 'ar';
+                document.getElementById('sub-uni-code').textContent = data.code;
+                document.getElementById('sub-uni-breadcrumb').textContent = isAr ? data.titleAr : data.titleEn;
+                document.getElementById('sub-uni-title').textContent = isAr ? data.titleAr : data.titleEn;
+                document.getElementById('sub-uni-desc').textContent = isAr ? data.descAr : data.descEn;
+                document.getElementById('sub-uni-campuses').textContent = isAr ? data.campusesAr : data.campusesEn;
+                document.getElementById('sub-uni-coord').textContent = isAr ? data.coordAr : data.coordEn;
+                document.getElementById('sub-uni-service1').textContent = isAr ? data.s1Ar : data.s1En;
+                document.getElementById('sub-uni-service2').textContent = isAr ? data.s2Ar : data.s2En;
+                document.getElementById('sub-uni-service3').textContent = isAr ? data.s3Ar : data.s3En;
+                document.getElementById('sub-uni-cta-title').textContent = isAr
+                    ? `هل أنت طالب في ${data.code.split('•')[0].trim()}؟`
+                    : `Are you a student at ${data.code.split('•')[0].trim()}?`;
+
+                hideAllViews();
+                privateUniPageView.classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // ربط بطاقة الجامعة اللبنانية في البوابة الرئيسية
+            const selectLuCard = document.getElementById('select-lu-card');
+            if (selectLuCard) {
+                selectLuCard.addEventListener('click', () => showMainPage('#home'));
+            }
+
+            // ربط بطاقات الجامعات الخاصة (LAU, BAU, USJ, AUB, LIU)
+            document.querySelectorAll('.open-uni-subpage').forEach(card => {
+                card.addEventListener('click', () => {
+                    const key = card.getAttribute('data-uni-key');
+                    showPrivateUniPage(key);
+                });
+            });
+
+            // زر التواصل السري من صفحة الجامعة الخاصة ينقل إلى نموذج التواصل مع تعبئة اسم الجامعة تلقائياً
+            const subUniContactBtn = document.getElementById('sub-uni-contact-btn');
+            if (subUniContactBtn) {
+                subUniContactBtn.addEventListener('click', () => {
+                    const uniCode = document.getElementById('sub-uni-code').textContent;
+                    const msgBox = document.getElementById('suggestion-msg');
+                    if (msgBox) {
+                        msgBox.value = `[${uniCode}] `;
+                    }
+                    showMainPage('#participate');
+                });
+            }
+
+            // تصفية فئات الجامعات في البوابة الرئيسية
+            const uniCatBtns = document.querySelectorAll('.uni-cat-btn');
+            const uniCatCards = document.querySelectorAll('.uni-category-card');
+            uniCatBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const cat = btn.getAttribute('data-uni-cat');
+                    uniCatBtns.forEach(b => {
+                        b.classList.remove('bg-future-blue', 'text-white', 'font-extrabold');
+                        b.classList.add('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-bold');
+                    });
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border', 'border-slate-200', 'font-bold');
+                    btn.classList.add('bg-future-blue', 'text-white', 'font-extrabold');
+
+                    uniCatCards.forEach(card => {
+                        const type = card.getAttribute('data-uni-type');
+                        if (cat === 'all' || type === cat) {
+                            card.classList.remove('hidden');
+                        } else {
+                            card.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            document.querySelectorAll('.back-to-universities-btn, .view-switch-unis').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    showUniversitiesPortal();
+                });
+            });
+
+            const mobileOpenUnisBtn = document.getElementById('mobile-open-unis-btn');
+            if (mobileOpenUnisBtn) mobileOpenUnisBtn.addEventListener('click', showUniversitiesPortal);
+
+            ['open-history-nav-btn', 'hero-open-history-btn', 'mobile-open-history-btn', 'footer-open-history-btn', 'portal-open-history-btn'].forEach(id => {
                 const btn = document.getElementById(id);
                 if (btn) btn.addEventListener('click', showHistoryPage);
             });
@@ -1892,11 +2400,9 @@
 
             document.querySelectorAll('.view-switch-home').forEach(link => {
                 link.addEventListener('click', (e) => {
+                    e.preventDefault();
                     const href = link.getAttribute('href');
-                    if (!historyPageView.classList.contains('hidden')) {
-                        e.preventDefault();
-                        showMainPage(href);
-                    }
+                    showMainPage(href);
                 });
             });
 
@@ -2108,6 +2614,42 @@
                     copyOfficerBtn.classList.remove('bg-emerald-600');
                 }, 2200);
             });
+
+            // 9. دالة تطبيق الترجمة الفورية (عربي / EN)
+            const langToggleBtn = document.getElementById('lang-toggle-btn');
+            const langBtnText = document.getElementById('lang-btn-text');
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                const dict = translations[lang];
+                if (!dict) return;
+
+                document.documentElement.lang = lang;
+                document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+                if (langBtnText) {
+                    langBtnText.textContent = lang === 'ar' ? 'EN' : 'عربي';
+                }
+
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                    const key = el.getAttribute('data-i18n-placeholder');
+                    if (dict[key]) {
+                        el.setAttribute('placeholder', dict[key]);
+                    }
+                });
+            }
+
+            if (langToggleBtn) {
+                langToggleBtn.addEventListener('click', () => {
+                    applyLanguage(currentLang === 'ar' ? 'en' : 'ar');
+                });
+            }
         });
     </script>
 </body>
